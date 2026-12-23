@@ -1,10 +1,132 @@
+import mockPlayersData from './data/mockPlayers.json';
+import type { Player } from './types/player';
+
+const players = mockPlayersData as Player[];
+
+const NAV_ITEMS = [
+  { label: 'Draft', active: true },
+  { label: 'Squad', active: false },
+  { label: 'Archive', active: false },
+] as const;
+
 function App() {
+  const erasCount = new Set(players.map((player) => player.era)).size;
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 text-slate-100">
-      <h1 className="font-display text-5xl font-extrabold tracking-wide uppercase">
-        RetroXI
-      </h1>
-    </main>
+    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-400/40 bg-gradient-to-br from-amber-400/20 to-slate-900 shadow-inner shadow-amber-400/10"
+            >
+              <span className="font-display text-lg font-extrabold tracking-tight text-amber-300">
+                XI
+              </span>
+            </div>
+            <div className="leading-none">
+              <span className="font-display text-2xl font-extrabold tracking-wider text-white uppercase">
+                Retro<span className="text-amber-400">XI</span>
+              </span>
+              <p className="text-[10px] font-medium tracking-[0.18em] text-slate-400 uppercase">
+                Fantasy Draft Studio
+              </p>
+            </div>
+          </div>
+
+          <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">
+            {NAV_ITEMS.map((item) => (
+              <span
+                key={item.label}
+                aria-current={item.active ? 'page' : undefined}
+                className={
+                  item.active
+                    ? 'rounded-md border border-slate-700/80 bg-slate-900 px-3.5 py-1.5 text-sm font-medium text-white'
+                    : 'cursor-default rounded-md px-3.5 py-1.5 text-sm font-medium text-slate-500'
+                }
+              >
+                {item.label}
+              </span>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="text-xs font-medium tracking-wide text-emerald-300">
+              Phase 1 &middot; Shell
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Empty App Shell */}
+      <main className="relative flex flex-1 flex-col">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.08),transparent_55%),linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:100%_100%,48px_48px,48px_48px]"
+        />
+
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
+          <section className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-14">
+            <p className="font-display text-sm font-semibold tracking-[0.22em] text-amber-400 uppercase">
+              Workspace Ready
+            </p>
+            <h1 className="font-display mt-2 text-4xl font-extrabold tracking-wide text-white uppercase sm:text-5xl">
+              Multi-Era Draft Arena
+            </h1>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
+              Base architecture, normalized types, and starter player pool are
+              in place. Trading card components and draft logic will appear in
+              upcoming milestones.
+            </p>
+
+            <div className="mx-auto mt-8 grid max-w-lg grid-cols-3 gap-3 sm:gap-4">
+              <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
+                <p className="font-display text-3xl font-bold text-white">
+                  {players.length}
+                </p>
+                <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                  Sample Players
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
+                <p className="font-display text-3xl font-bold text-amber-300">
+                  {erasCount}
+                </p>
+                <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                  Card Eras
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
+                <p className="font-display text-3xl font-bold text-emerald-400">
+                  XI
+                </p>
+                <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                  Draft Slots
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      {/* Footer with Non-Affiliation Disclaimer */}
+      <footer className="border-t border-slate-800/80 bg-slate-950">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <p className="font-display text-sm font-bold tracking-wider text-slate-300 uppercase">
+            Retro<span className="text-amber-400">XI</span>
+          </p>
+          <p className="max-w-3xl text-xs leading-relaxed text-slate-500">
+            Unofficial fan-made educational and portfolio project. Not
+            affiliated with, endorsed by, or connected to EA Sports, FIFA, or
+            any football club, league, or player. No copyrighted club crests or
+            scraped player photos are used.
+          </p>
+        </div>
+      </footer>
+    </div>
   );
 }
 
