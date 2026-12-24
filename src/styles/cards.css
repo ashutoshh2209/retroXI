@@ -295,6 +295,22 @@
   letter-spacing: 0.1em;
 }
 
+/* --------------------------------------------------------------------------
+   Compact pitch variant (<MiniPlayerCard />)
+   -------------------------------------------------------------------------- */
+.retro-card--mini:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.retro-card--mini .retro-card__frame {
+  inset: 3px;
+  border-radius: 9px;
+}
+
+.retro-card--mini.retro-card--90s .retro-card__frame {
+  border-width: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .retro-card,
   .retro-card__shine {
