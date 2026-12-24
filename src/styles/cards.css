@@ -1,0 +1,307 @@
+/* ==========================================================================
+   RetroXI Era-Based Trading Card Themes & Hover Interactions
+   ========================================================================== */
+
+.retro-card {
+  --card-bg: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+  --card-border: #334155;
+  --card-inner-border: rgba(255, 255, 255, 0.14);
+  --card-text: #f8fafc;
+  --card-muted: #94a3b8;
+  --card-accent: #38bdf8;
+  --card-badge-bg: rgba(15, 23, 42, 0.72);
+  --card-badge-border: rgba(148, 163, 184, 0.35);
+  --card-badge-text: #f8fafc;
+  --card-era-bg: rgba(56, 189, 248, 0.16);
+  --card-era-text: #7dd3fc;
+  --card-nameplate-bg: rgba(2, 6, 23, 0.45);
+  --card-nameplate-border: rgba(148, 163, 184, 0.28);
+  --card-divider: rgba(255, 255, 255, 0.32);
+  --card-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.65);
+  --card-hover-shadow: 0 22px 38px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px var(--card-accent);
+  --card-shine-color: rgba(255, 255, 255, 0.24);
+  --card-texture: none;
+
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  color: var(--card-text);
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+  will-change: transform;
+}
+
+.retro-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.retro-card:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 3px;
+}
+
+.retro-card--selected {
+  box-shadow:
+    0 0 0 2px var(--card-accent),
+    0 0 26px -4px color-mix(in srgb, var(--card-accent) 55%, transparent),
+    var(--card-shadow);
+}
+
+/* Decorative surface layers */
+.retro-card__texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--card-texture);
+  z-index: 1;
+}
+
+.retro-card__frame {
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--card-inner-border);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.retro-card__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    var(--card-shine-color) 46%,
+    rgba(255, 255, 255, 0.06) 54%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.retro-card:hover .retro-card__shine {
+  transform: translateX(130%);
+}
+
+/* Shared element mappings */
+.retro-card__era-badge {
+  background: var(--card-era-bg);
+  color: var(--card-era-text);
+  border: 1px solid color-mix(in srgb, var(--card-era-text) 35%, transparent);
+}
+
+.retro-card__tier,
+.retro-card__fullname,
+.retro-card__stat-label {
+  color: var(--card-muted);
+}
+
+.retro-card__rating {
+  color: var(--card-text);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.retro-card__position {
+  color: var(--card-accent);
+}
+
+.retro-card__divider {
+  background: var(--card-divider);
+}
+
+.retro-card__badge {
+  background: var(--card-badge-bg);
+  border: 1px solid var(--card-badge-border);
+  color: var(--card-badge-text);
+}
+
+.retro-card__badge--country {
+  letter-spacing: 0.16em;
+}
+
+.retro-card__nameplate {
+  background: var(--card-nameplate-bg);
+  border-color: var(--card-nameplate-border);
+}
+
+.retro-card__stat-value {
+  color: var(--card-text);
+}
+
+/* --------------------------------------------------------------------------
+   MODERN ERA — Dark metallic obsidian & electric cyan
+   -------------------------------------------------------------------------- */
+.retro-card--modern {
+  --card-bg:
+    radial-gradient(circle at 82% 16%, rgba(34, 211, 238, 0.2), transparent 44%),
+    linear-gradient(155deg, #1b2434 0%, #0d1422 48%, #070b14 100%);
+  --card-border: #38bdf8;
+  --card-inner-border: rgba(125, 211, 252, 0.24);
+  --card-text: #f8fafc;
+  --card-muted: #94a3b8;
+  --card-accent: #22d3ee;
+  --card-badge-bg: rgba(15, 23, 42, 0.82);
+  --card-badge-border: rgba(34, 211, 238, 0.35);
+  --card-badge-text: #e0f2fe;
+  --card-era-bg: rgba(34, 211, 238, 0.14);
+  --card-era-text: #67e8f9;
+  --card-nameplate-bg: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.12), transparent);
+  --card-nameplate-border: rgba(56, 189, 248, 0.35);
+  --card-divider: rgba(56, 189, 248, 0.55);
+  --card-shine-color: rgba(103, 232, 249, 0.26);
+  --card-texture: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  --card-hover-shadow:
+    0 24px 40px -14px rgba(0, 0, 0, 0.82),
+    0 0 24px -6px rgba(34, 211, 238, 0.42);
+}
+
+.retro-card--modern .retro-card__name {
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   2000s ERA — Championship royal blue chrome & silver
+   -------------------------------------------------------------------------- */
+.retro-card--2000s {
+  --card-bg:
+    radial-gradient(circle at 20% 10%, rgba(191, 219, 254, 0.26), transparent 46%),
+    linear-gradient(148deg, #21408e 0%, #152b63 45%, #0c1738 100%);
+  --card-border: #93c5fd;
+  --card-inner-border: rgba(219, 234, 254, 0.3);
+  --card-text: #f8fafc;
+  --card-muted: #bfdbfe;
+  --card-accent: #e0f2fe;
+  --card-badge-bg: rgba(12, 23, 56, 0.78);
+  --card-badge-border: rgba(191, 219, 254, 0.42);
+  --card-badge-text: #eff6ff;
+  --card-era-bg: rgba(219, 234, 254, 0.16);
+  --card-era-text: #dbeafe;
+  --card-nameplate-bg: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.18), transparent);
+  --card-nameplate-border: rgba(191, 219, 254, 0.42);
+  --card-divider: rgba(219, 234, 254, 0.55);
+  --card-shine-color: rgba(219, 234, 254, 0.32);
+  --card-texture: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+  --card-hover-shadow:
+    0 24px 40px -14px rgba(0, 0, 0, 0.8),
+    0 0 24px -6px rgba(96, 165, 250, 0.48);
+}
+
+.retro-card--2000s .retro-card__rating,
+.retro-card--2000s .retro-card__name {
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   90s ERA — Vintage cream/parchment card stock & heritage burgundy ink
+   -------------------------------------------------------------------------- */
+.retro-card--90s {
+  --card-bg:
+    radial-gradient(circle at 80% 18%, rgba(255, 251, 235, 0.72), transparent 52%),
+    linear-gradient(158deg, #f6edd6 0%, #ead8b3 54%, #d5bb8d 100%);
+  --card-border: #8c2d2d;
+  --card-inner-border: rgba(110, 42, 34, 0.48);
+  --card-text: #2e1d13;
+  --card-muted: #6c4d38;
+  --card-accent: #8c2d2d;
+  --card-badge-bg: rgba(110, 42, 34, 0.1);
+  --card-badge-border: rgba(110, 42, 34, 0.42);
+  --card-badge-text: #591c1c;
+  --card-era-bg: #7f1d1d;
+  --card-era-text: #fef3c7;
+  --card-nameplate-bg: rgba(140, 45, 45, 0.09);
+  --card-nameplate-border: rgba(140, 45, 45, 0.45);
+  --card-divider: rgba(110, 42, 34, 0.42);
+  --card-shine-color: rgba(255, 252, 240, 0.42);
+  --card-texture: radial-gradient(rgba(92, 61, 36, 0.11) 0.75px, transparent 0.75px);
+  --card-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6);
+  --card-hover-shadow:
+    0 24px 36px -12px rgba(0, 0, 0, 0.72),
+    0 0 22px -6px rgba(217, 119, 6, 0.36);
+
+  border-width: 2px;
+}
+
+.retro-card--90s .retro-card__texture {
+  background-size: 6px 6px;
+}
+
+.retro-card--90s .retro-card__frame {
+  border-style: double;
+  border-width: 3px;
+}
+
+.retro-card--90s .retro-card__rating {
+  text-shadow: 1px 1px 0 rgba(255, 250, 235, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   ICON ERA — Antique ivory & champagne gold foil edition
+   -------------------------------------------------------------------------- */
+.retro-card--icon {
+  --card-bg:
+    radial-gradient(circle at 50% 18%, rgba(255, 250, 230, 0.9), transparent 55%),
+    linear-gradient(155deg, #fbf6ea 0%, #ede0c0 46%, #d3b87e 100%);
+  --card-border: #b88b37;
+  --card-inner-border: rgba(146, 106, 35, 0.6);
+  --card-text: #2c2110;
+  --card-muted: #6f552a;
+  --card-accent: #8f651d;
+  --card-badge-bg: rgba(146, 106, 35, 0.14);
+  --card-badge-border: rgba(146, 106, 35, 0.5);
+  --card-badge-text: #463210;
+  --card-era-bg: linear-gradient(135deg, #7c5819, #b88b37);
+  --card-era-text: #fff9e6;
+  --card-nameplate-bg: linear-gradient(90deg, transparent, rgba(184, 139, 55, 0.22), transparent);
+  --card-nameplate-border: rgba(146, 106, 35, 0.55);
+  --card-divider: rgba(146, 106, 35, 0.55);
+  --card-shine-color: rgba(255, 248, 214, 0.58);
+  --card-texture: repeating-conic-gradient(
+    from 0deg at 50% 35%,
+    rgba(184, 139, 55, 0.06) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+  --card-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --card-hover-shadow:
+    0 24px 42px -12px rgba(0, 0, 0, 0.78),
+    0 0 28px -4px rgba(234, 179, 8, 0.52);
+
+  border-width: 2px;
+}
+
+.retro-card--icon .retro-card__rating {
+  text-shadow: 0 1px 0 rgba(255, 250, 224, 0.85);
+}
+
+.retro-card--icon .retro-card__name {
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-card,
+  .retro-card__shine {
+    transition: none;
+  }
+
+  .retro-card:hover {
+    transform: none;
+  }
+}
