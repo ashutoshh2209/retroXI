@@ -1,35 +1,37 @@
 import { useState } from 'react';
-import { MiniPlayerCard } from './components/MiniPlayerCard';
-import { PlayerCard } from './components/PlayerCard';
-import mockPlayersData from './data/mockPlayers.json';
-import type { Era, Player } from './types/player';
-
-const players = mockPlayersData as Player[];
-
-const ERA_ORDER: { id: Era; label: string; subtitle: string }[] = [
-  { id: 'modern', label: 'Modern', subtitle: 'Dark metallic · Electric cyan' },
-  { id: '2000s', label: "2000's", subtitle: 'Royal chrome · Stadium sheen' },
-  { id: '90s', label: "90's", subtitle: 'Cream parchment · Heritage ink' },
-  { id: 'icon', label: 'Icon', subtitle: 'Antique ivory · Champagne gold' },
-];
+import { FootballPitch } from './components/FootballPitch';
+import { FormationSelector } from './components/FormationSelector';
+import { PitchSlot } from './components/PitchSlot';
+import {
+  DEFAULT_FORMATION_ID,
+  FORMATIONS,
+  getFormationById,
+  type SupportedFormationId,
+} from './data/formations';
 
 const NAV_ITEMS = [
-  { label: 'Draft', active: false },
+  { label: 'Draft', active: true },
   { label: 'Squad', active: false },
-  { label: 'Archive', active: true },
+  { label: 'Archive', active: false },
 ] as const;
 
-const showcaseByEra = ERA_ORDER.map((era) => ({
-  ...era,
-  samples: players.filter((player) => player.era === era.id).slice(0, 2),
-}));
-
-const miniPreviewPlayers = ERA_ORDER.map((era) =>
-  players.find((player) => player.era === era.id),
-).filter((player): player is Player => Boolean(player));
-
 function App() {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [formationId, setFormationId] =
+    useState<SupportedFormationId>(DEFAULT_FORMATION_ID);
+  const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+
+  const formation = getFormationById(formationId);
+  const slotMap = new Map(formation.slots.map((slot) => [slot.slotId, slot]));
+
+  const handleFormationChange = (nextId: SupportedFormationId) => {
+    setFormationId(nextId);
+    setSelectedSlotId(null);
+  };
+
+  const handleSlotSelect = (slotId: string) => {
+    console.log('[RetroXI] Clicked pitch slot:', slotId, `(${formation.id})`);
+    setSelectedSlotId(slotId);
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
@@ -71,111 +73,108 @@ function App() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            <span className="text-xs font-medium tracking-wide text-cyan-300">
-              Phase 2 &middot; Cards
+          <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="text-xs font-medium tracking-wide text-emerald-300">
+              Phase 3 &middot; Pitch
             </span>
           </div>
         </div>
       </header>
 
-      {/* Main Showcase Area */}
+      {/* Main Pitch & Formation Workspace */}
       <main className="relative flex flex-1 flex-col">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.08),transparent_55%),linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:100%_100%,48px_48px,48px_48px]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.08),transparent_58%),linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:100%_100%,48px_48px,48px_48px]"
         />
 
-        <div className="relative mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-6 sm:flex-row sm:items-end">
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+          {/* Header & Formation Controls */}
+          <section className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5 backdrop-blur-sm lg:flex-row lg:items-center">
             <div>
-              <p className="font-display text-sm font-semibold tracking-[0.22em] text-amber-400 uppercase">
-                Temporary Showcase
+              <p className="font-display text-xs font-semibold tracking-[0.22em] text-emerald-400 uppercase">
+                Tactical Board
               </p>
-              <h1 className="font-display mt-1 text-4xl font-extrabold tracking-wide text-white uppercase sm:text-5xl">
-                Multi-Era Card System
+              <h1 className="font-display mt-0.5 text-3xl font-extrabold tracking-wide text-white uppercase sm:text-4xl">
+                Build Your Starting XI
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-                Original CSS trading cards and SVG jerseys across all four eras.
-                Hover any card to preview the lift and sheen effect, or click to
-                highlight.
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-3 text-xs text-slate-400">
-              <span className="rounded-md border border-slate-800 bg-slate-900/80 px-3 py-1.5 font-medium">
-                {ERA_ORDER.length} Eras
-              </span>
-              <span className="rounded-md border border-slate-800 bg-slate-900/80 px-3 py-1.5 font-medium">
-                {players.length} Mock Players
-              </span>
-            </div>
-          </div>
-
-          {/* Full PlayerCard Showcase Grid */}
-          <section
-            aria-label="Full trading card showcase"
-            className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {showcaseByEra.map((era) => (
-              <div key={era.id} className="flex flex-col items-center gap-4">
-                <div className="w-full border-b border-slate-800/70 pb-2 text-center">
-                  <h2 className="font-display text-xl font-bold tracking-[0.14em] text-white uppercase">
-                    {era.label}
-                  </h2>
-                  <p className="text-[11px] text-slate-400">{era.subtitle}</p>
-                </div>
-                <div className="flex flex-col items-center gap-6">
-                  {era.samples.map((player) => (
-                    <PlayerCard
-                      key={player.id}
-                      player={player}
-                      selected={selectedId === player.id}
-                      onClick={(clicked) =>
-                        setSelectedId((prev) =>
-                          prev === clicked.id ? null : clicked.id,
-                        )
-                      }
-                    />
-                  ))}
-                </div>
+              <div className="mt-3">
+                <FormationSelector
+                  formations={FORMATIONS}
+                  selectedId={formationId}
+                  onChange={handleFormationChange}
+                />
               </div>
-            ))}
+            </div>
+
+            <div className="grid shrink-0 grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-4 py-2.5 text-center">
+                <p className="font-display text-2xl font-bold text-white tabular-nums">
+                  {formation.slots.length}
+                </p>
+                <p className="text-[10px] font-medium tracking-wider text-slate-400 uppercase">
+                  Slots
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-4 py-2.5 text-center">
+                <p className="font-display text-2xl font-bold text-emerald-400 tabular-nums">
+                  {formation.links.length}
+                </p>
+                <p className="text-[10px] font-medium tracking-wider text-slate-400 uppercase">
+                  Links
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-4 py-2.5 text-center">
+                <p className="font-display text-2xl font-bold text-amber-300 uppercase">
+                  {selectedSlotId ? selectedSlotId.toUpperCase() : '—'}
+                </p>
+                <p className="text-[10px] font-medium tracking-wider text-slate-400 uppercase">
+                  Active
+                </p>
+              </div>
+            </div>
           </section>
 
-          {/* Compact Pitch-Scale MiniPlayerCard Preview */}
-          <section
-            aria-label="Compact pitch card preview"
-            className="mt-14 rounded-2xl border border-slate-800/80 bg-slate-900/50 p-6 backdrop-blur-sm sm:p-8"
-          >
-            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="font-display text-xs font-semibold tracking-[0.2em] text-emerald-400 uppercase">
-                  Pitch Variant
-                </p>
-                <h2 className="font-display text-2xl font-extrabold tracking-wide text-white uppercase">
-                  MiniPlayerCard Preview
-                </h2>
-              </div>
-              <p className="text-xs text-slate-400">
-                Compact scale ready for upcoming formation pitch placement.
-              </p>
-            </div>
+          {/* Interactive Football Pitch */}
+          <section aria-label={`${formation.name} formation pitch`} className="pb-4">
+            <FootballPitch
+              overlay={
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="h-full w-full"
+                >
+                  {formation.links.map(([fromId, toId]) => {
+                    const from = slotMap.get(fromId);
+                    const to = slotMap.get(toId);
+                    if (!from || !to) return null;
 
-            <div className="flex flex-wrap items-center justify-center gap-5 rounded-xl border border-emerald-900/40 bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.16),rgba(6,78,59,0.08)_60%,rgba(2,6,23,0.4))] px-4 py-8 sm:gap-8">
-              {miniPreviewPlayers.map((player) => (
-                <MiniPlayerCard
-                  key={player.id}
-                  player={player}
-                  selected={selectedId === player.id}
-                  onClick={(clicked) =>
-                    setSelectedId((prev) =>
-                      prev === clicked.id ? null : clicked.id,
-                    )
-                  }
+                    return (
+                      <line
+                        key={`${fromId}-${toId}`}
+                        x1={from.x}
+                        y1={from.y}
+                        x2={to.x}
+                        y2={to.y}
+                        stroke="rgba(255, 255, 255, 0.2)"
+                        strokeWidth="0.32"
+                        strokeDasharray="1.2 1.2"
+                      />
+                    );
+                  })}
+                </svg>
+              }
+            >
+              {formation.slots.map((slot) => (
+                <PitchSlot
+                  key={slot.slotId}
+                  slot={slot}
+                  selected={selectedSlotId === slot.slotId}
+                  onSelect={handleSlotSelect}
                 />
               ))}
-            </div>
+            </FootballPitch>
           </section>
         </div>
       </main>
