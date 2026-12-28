@@ -1,0 +1,79 @@
+export interface DraftToolbarProps {
+  draftedCount: number;
+  totalSlots?: number;
+  canReroll?: boolean;
+  onReroll?: () => void;
+  onReset: () => void;
+}
+
+export function DraftToolbar({
+  draftedCount,
+  totalSlots = 11,
+  canReroll = false,
+  onReroll,
+  onReset,
+}: DraftToolbarProps) {
+  const pct = totalSlots > 0 ? Math.min(100, (draftedCount / totalSlots) * 100) : 0;
+  const isComplete = draftedCount >= totalSlots && totalSlots > 0;
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/80 bg-slate-900/65 px-4 py-3 backdrop-blur-sm sm:px-5">
+      {/* Progress */}
+      <div className="flex min-w-[190px] flex-1 flex-col gap-1.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="font-display text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            Draft Progress
+          </span>
+          <span
+            className={[
+              'font-display text-base font-extrabold tabular-nums',
+              isComplete ? 'text-emerald-400' : 'text-white',
+            ].join(' ')}
+          >
+            {draftedCount} / {totalSlots} Drafted
+          </span>
+        </div>
+        <div
+          role="progressbar"
+          aria-valuenow={draftedCount}
+          aria-valuemin={0}
+          aria-valuemax={totalSlots}
+          aria-label="Draft progress"
+          className="h-2 w-full overflow-hidden rounded-full bg-slate-800"
+        >
+          <div
+            className={[
+              'h-full rounded-full transition-all duration-300 ease-out',
+              isComplete
+                ? 'bg-gradient-to-r from-emerald-400 to-teal-300'
+                : 'bg-gradient-to-r from-amber-400 to-emerald-400',
+            ].join(' ')}
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="flex shrink-0 items-center gap-2">
+        {onReroll && (
+          <button
+            type="button"
+            onClick={onReroll}
+            disabled={!canReroll}
+            className="cursor-pointer rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold tracking-wide text-emerald-200 uppercase transition hover:border-emerald-400 hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+          >
+            Reroll Pool
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onReset}
+          disabled={draftedCount === 0}
+          className="cursor-pointer rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold tracking-wide text-rose-200 uppercase transition hover:border-rose-400 hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+        >
+          Reset Draft
+        </button>
+      </div>
+    </div>
+  );
+}
