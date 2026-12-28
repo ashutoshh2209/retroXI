@@ -1,8 +1,10 @@
+import { ChemistryLinks } from './components/ChemistryLinks';
 import { DraftPickerModal } from './components/DraftPickerModal';
 import { DraftToolbar } from './components/DraftToolbar';
 import { FootballPitch } from './components/FootballPitch';
 import { FormationSelector } from './components/FormationSelector';
 import { PitchSlot } from './components/PitchSlot';
+import { SquadStatsBar } from './components/SquadStatsBar';
 import { FORMATIONS } from './data/formations';
 import rawPlayers from './data/mockPlayers.json';
 import { useDraft } from './hooks/useDraft';
@@ -25,6 +27,10 @@ function App() {
     activeSlot,
     draftPool,
     draftedCount,
+    squadRating,
+    chemistry,
+    chemistryLinks,
+    chemistryCounts,
     openSlotDraft,
     rerollPool,
     selectPlayer,
@@ -32,8 +38,6 @@ function App() {
     changeFormation,
     resetDraft,
   } = useDraft(PLAYERS);
-
-  const slotMap = new Map(formation.slots.map((slot) => [slot.slotId, slot]));
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
@@ -78,7 +82,7 @@ function App() {
           <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             <span className="text-xs font-medium tracking-wide text-emerald-300">
-              Phase 4 &middot; Draft
+              Phase 5 &middot; Chemistry
             </span>
           </div>
         </div>
@@ -138,6 +142,13 @@ function App() {
             </div>
           </section>
 
+          {/* Live Squad Rating & Chemistry */}
+          <SquadStatsBar
+            rating={squadRating}
+            chemistry={chemistry}
+            linkCounts={chemistryCounts}
+          />
+
           {/* Draft Progress & Controls */}
           <DraftToolbar
             draftedCount={draftedCount}
@@ -151,30 +162,10 @@ function App() {
           <section aria-label={`${formation.name} formation pitch`} className="pb-4">
             <FootballPitch
               overlay={
-                <svg
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  className="h-full w-full"
-                >
-                  {formation.links.map(([fromId, toId]) => {
-                    const from = slotMap.get(fromId);
-                    const to = slotMap.get(toId);
-                    if (!from || !to) return null;
-
-                    return (
-                      <line
-                        key={`${fromId}-${toId}`}
-                        x1={from.x}
-                        y1={from.y}
-                        x2={to.x}
-                        y2={to.y}
-                        stroke="rgba(255, 255, 255, 0.2)"
-                        strokeWidth="0.32"
-                        strokeDasharray="1.2 1.2"
-                      />
-                    );
-                  })}
-                </svg>
+                <ChemistryLinks
+                  slots={formation.slots}
+                  links={chemistryLinks}
+                />
               }
             >
               {formation.slots.map((slot) => (

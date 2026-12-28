@@ -6,6 +6,12 @@ import {
   type SupportedFormationId,
 } from '../data/formations';
 import type { FormationSlotDefinition, Player } from '../types/player';
+import {
+  calculateSquadRating,
+  calculateTotalChemistry,
+  type LinkStrength,
+  type SquadLinkResult,
+} from '../utils/chemistryEngine';
 import { getDraftPool } from '../utils/draftEngine';
 
 export interface UseDraftResult {
@@ -16,6 +22,10 @@ export interface UseDraftResult {
   activeSlot: FormationSlotDefinition | null;
   draftPool: Player[];
   draftedCount: number;
+  squadRating: number;
+  chemistry: number;
+  chemistryLinks: SquadLinkResult[];
+  chemistryCounts: Record<LinkStrength, number>;
   openSlotDraft: (slotId: string) => void;
   rerollPool: () => void;
   selectPlayer: (player: Player) => void;
@@ -49,6 +59,13 @@ export function useDraft(
   );
 
   const draftedCount = useMemo(() => Object.keys(squad).length, [squad]);
+
+  const squadRating = useMemo(() => calculateSquadRating(squad), [squad]);
+
+  const chemistryResult = useMemo(
+    () => calculateTotalChemistry(formation, squad),
+    [formation, squad],
+  );
 
   const buildPoolForSlot = useCallback(
     (slot: FormationSlotDefinition, currentSquad: Record<string, Player>) => {
@@ -134,6 +151,10 @@ export function useDraft(
     activeSlot,
     draftPool,
     draftedCount,
+    squadRating,
+    chemistry: chemistryResult.chemistry,
+    chemistryLinks: chemistryResult.linkResults,
+    chemistryCounts: chemistryResult.counts,
     openSlotDraft,
     rerollPool,
     selectPlayer,
