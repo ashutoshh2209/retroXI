@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { DraftPickerModal } from './components/DraftPickerModal';
+import { DraftToolbar } from './components/DraftToolbar';
 import { FootballPitch } from './components/FootballPitch';
 import { FormationSelector } from './components/FormationSelector';
 import { PitchSlot } from './components/PitchSlot';
-import {
-  DEFAULT_FORMATION_ID,
-  FORMATIONS,
-  getFormationById,
-  type SupportedFormationId,
-} from './data/formations';
+import { FORMATIONS } from './data/formations';
+import rawPlayers from './data/mockPlayers.json';
+import { useDraft } from './hooks/useDraft';
+import type { Player } from './types/player';
+
+const PLAYERS = rawPlayers as Player[];
 
 const NAV_ITEMS = [
   { label: 'Draft', active: true },
@@ -16,22 +17,23 @@ const NAV_ITEMS = [
 ] as const;
 
 function App() {
-  const [formationId, setFormationId] =
-    useState<SupportedFormationId>(DEFAULT_FORMATION_ID);
-  const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+  const {
+    selectedFormation,
+    formation,
+    squad,
+    activeSlotId,
+    activeSlot,
+    draftPool,
+    draftedCount,
+    openSlotDraft,
+    rerollPool,
+    selectPlayer,
+    closeDraftModal,
+    changeFormation,
+    resetDraft,
+  } = useDraft(PLAYERS);
 
-  const formation = getFormationById(formationId);
   const slotMap = new Map(formation.slots.map((slot) => [slot.slotId, slot]));
-
-  const handleFormationChange = (nextId: SupportedFormationId) => {
-    setFormationId(nextId);
-    setSelectedSlotId(null);
-  };
-
-  const handleSlotSelect = (slotId: string) => {
-    console.log('[RetroXI] Clicked pitch slot:', slotId, `(${formation.id})`);
-    setSelectedSlotId(slotId);
-  };
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
@@ -76,20 +78,20 @@ function App() {
           <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             <span className="text-xs font-medium tracking-wide text-emerald-300">
-              Phase 3 &middot; Pitch
+              Phase 4 &middot; Draft
             </span>
           </div>
         </div>
       </header>
 
-      {/* Main Pitch & Formation Workspace */}
+      {/* Main Pitch & Draft Workspace */}
       <main className="relative flex flex-1 flex-col">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.08),transparent_58%),linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:100%_100%,48px_48px,48px_48px]"
         />
 
-        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 lg:px-8">
           {/* Header & Formation Controls */}
           <section className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5 backdrop-blur-sm lg:flex-row lg:items-center">
             <div>
@@ -102,8 +104,8 @@ function App() {
               <div className="mt-3">
                 <FormationSelector
                   formations={FORMATIONS}
-                  selectedId={formationId}
-                  onChange={handleFormationChange}
+                  selectedId={selectedFormation}
+                  onChange={changeFormation}
                 />
               </div>
             </div>
@@ -111,10 +113,10 @@ function App() {
             <div className="grid shrink-0 grid-cols-3 gap-2.5 sm:gap-3">
               <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-4 py-2.5 text-center">
                 <p className="font-display text-2xl font-bold text-white tabular-nums">
-                  {formation.slots.length}
+                  {draftedCount}
                 </p>
                 <p className="text-[10px] font-medium tracking-wider text-slate-400 uppercase">
-                  Slots
+                  Drafted
                 </p>
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-4 py-2.5 text-center">
@@ -127,7 +129,7 @@ function App() {
               </div>
               <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-4 py-2.5 text-center">
                 <p className="font-display text-2xl font-bold text-amber-300 uppercase">
-                  {selectedSlotId ? selectedSlotId.toUpperCase() : '—'}
+                  {activeSlot ? activeSlot.label : '—'}
                 </p>
                 <p className="text-[10px] font-medium tracking-wider text-slate-400 uppercase">
                   Active
@@ -135,6 +137,15 @@ function App() {
               </div>
             </div>
           </section>
+
+          {/* Draft Progress & Controls */}
+          <DraftToolbar
+            draftedCount={draftedCount}
+            totalSlots={formation.slots.length}
+            canReroll={activeSlot !== null}
+            onReroll={rerollPool}
+            onReset={resetDraft}
+          />
 
           {/* Interactive Football Pitch */}
           <section aria-label={`${formation.name} formation pitch`} className="pb-4">
@@ -170,14 +181,27 @@ function App() {
                 <PitchSlot
                   key={slot.slotId}
                   slot={slot}
-                  selected={selectedSlotId === slot.slotId}
-                  onSelect={handleSlotSelect}
+                  player={squad[slot.slotId] ?? null}
+                  selected={activeSlotId === slot.slotId}
+                  onSelect={openSlotDraft}
                 />
               ))}
             </FootballPitch>
           </section>
         </div>
       </main>
+
+      {/* Draft Picker Modal */}
+      {activeSlot && (
+        <DraftPickerModal
+          slot={activeSlot}
+          candidates={draftPool}
+          currentPlayer={squad[activeSlot.slotId] ?? null}
+          onSelect={selectPlayer}
+          onClose={closeDraftModal}
+          onReroll={rerollPool}
+        />
+      )}
 
       {/* Footer with Non-Affiliation Disclaimer */}
       <footer className="border-t border-slate-800/80 bg-slate-950">
