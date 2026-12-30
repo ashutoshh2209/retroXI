@@ -1,6 +1,7 @@
 import { ChemistryLinks } from './components/ChemistryLinks';
 import { DraftPickerModal } from './components/DraftPickerModal';
 import { DraftToolbar } from './components/DraftToolbar';
+import { EraFilterToggle } from './components/EraFilterToggle';
 import { FootballPitch } from './components/FootballPitch';
 import { FormationSelector } from './components/FormationSelector';
 import { PitchSlot } from './components/PitchSlot';
@@ -22,6 +23,8 @@ function App() {
   const {
     selectedFormation,
     formation,
+    eraFilter,
+    availablePoolCount,
     squad,
     activeSlotId,
     activeSlot,
@@ -36,6 +39,7 @@ function App() {
     selectPlayer,
     closeDraftModal,
     changeFormation,
+    changeEraFilter,
     resetDraft,
   } = useDraft(PLAYERS);
 
@@ -82,7 +86,7 @@ function App() {
           <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             <span className="text-xs font-medium tracking-wide text-emerald-300">
-              Phase 5 &middot; Chemistry
+              Phase 6 &middot; Era Filters
             </span>
           </div>
         </div>
@@ -105,11 +109,16 @@ function App() {
               <h1 className="font-display mt-0.5 text-3xl font-extrabold tracking-wide text-white uppercase sm:text-4xl">
                 Build Your Starting XI
               </h1>
-              <div className="mt-3">
+              <div className="mt-3 flex flex-col gap-3">
                 <FormationSelector
                   formations={FORMATIONS}
                   selectedId={selectedFormation}
                   onChange={changeFormation}
+                />
+                <EraFilterToggle
+                  value={eraFilter}
+                  onChange={changeEraFilter}
+                  availableCount={availablePoolCount}
                 />
               </div>
             </div>

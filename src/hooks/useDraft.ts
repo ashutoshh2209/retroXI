@@ -5,18 +5,20 @@ import {
   type FormationWithLinks,
   type SupportedFormationId,
 } from '../data/formations';
-import type { FormationSlotDefinition, Player } from '../types/player';
+import type { EraFilter, FormationSlotDefinition, Player } from '../types/player';
 import {
   calculateSquadRating,
   calculateTotalChemistry,
   type LinkStrength,
   type SquadLinkResult,
 } from '../utils/chemistryEngine';
-import { getDraftPool } from '../utils/draftEngine';
+import { filterPlayersByEra, getDraftPool } from '../utils/draftEngine';
 
 export interface UseDraftResult {
   selectedFormation: SupportedFormationId;
   formation: FormationWithLinks;
+  eraFilter: EraFilter;
+  availablePoolCount: number;
   squad: Record<string, Player>;
   activeSlotId: string | null;
   activeSlot: FormationSlotDefinition | null;
@@ -31,6 +33,7 @@ export interface UseDraftResult {
   selectPlayer: (player: Player) => void;
   closeDraftModal: () => void;
   changeFormation: (formationId: SupportedFormationId) => void;
+  changeEraFilter: (filter: EraFilter) => void;
   resetDraft: () => void;
 }
 
@@ -41,6 +44,7 @@ export function useDraft(
 ): UseDraftResult {
   const [selectedFormation, setSelectedFormation] =
     useState<SupportedFormationId>(initialFormation);
+  const [eraFilter, setEraFilter] = useState<EraFilter>('all');
   const [squad, setSquad] = useState<Record<string, Player>>({});
   const [activeSlotId, setActiveSlotId] = useState<string | null>(null);
   const [draftPool, setDraftPool] = useState<Player[]>([]);
@@ -60,6 +64,13 @@ export function useDraft(
 
   const draftedCount = useMemo(() => Object.keys(squad).length, [squad]);
 
+  const availablePoolCount = useMemo(() => {
+    const draftedIds = new Set(Object.values(squad).map((player) => player.id));
+    return filterPlayersByEra(players, eraFilter).filter(
+      (player) => !draftedIds.has(player.id),
+    ).length;
+  }, [eraFilter, players, squad]);
+
   const squadRating = useMemo(() => calculateSquadRating(squad), [squad]);
 
   const chemistryResult = useMemo(
@@ -68,11 +79,22 @@ export function useDraft(
   );
 
   const buildPoolForSlot = useCallback(
-    (slot: FormationSlotDefinition, currentSquad: Record<string, Player>) => {
+    (
+      slot: FormationSlotDefinition,
+      currentSquad: Record<string, Player>,
+      filter: EraFilter,
+    ) => {
       const alreadyDraftedIds = new Set(
         Object.values(currentSquad).map((player) => player.id),
       );
-      return getDraftPool(players, slot, alreadyDraftedIds, poolSize);
+      return getDraftPool(
+        players,
+        slot,
+        alreadyDraftedIds,
+        poolSize,
+        Math.random,
+        filter,
+      );
     },
     [players, poolSize],
   );
@@ -84,17 +106,17 @@ export function useDraft(
         return;
       }
       setActiveSlotId(slotId);
-      setDraftPool(buildPoolForSlot(slot, squad));
+      setDraftPool(buildPoolForSlot(slot, squad, eraFilter));
     },
-    [buildPoolForSlot, formation.slots, squad],
+    [buildPoolForSlot, eraFilter, formation.slots, squad],
   );
 
   const rerollPool = useCallback(() => {
     if (!activeSlot) {
       return;
     }
-    setDraftPool(buildPoolForSlot(activeSlot, squad));
-  }, [activeSlot, buildPoolForSlot, squad]);
+    setDraftPool(buildPoolForSlot(activeSlot, squad, eraFilter));
+  }, [activeSlot, buildPoolForSlot, eraFilter, squad]);
 
   const selectPlayer = useCallback(
     (player: Player) => {
@@ -137,6 +159,16 @@ export function useDraft(
     [selectedFormation, squad],
   );
 
+  const changeEraFilter = useCallback(
+    (filter: EraFilter) => {
+      setEraFilter(filter);
+      if (activeSlot) {
+        setDraftPool(buildPoolForSlot(activeSlot, squad, filter));
+      }
+    },
+    [activeSlot, buildPoolForSlot, squad],
+  );
+
   const resetDraft = useCallback(() => {
     setSquad({});
     setActiveSlotId(null);
@@ -146,6 +178,8 @@ export function useDraft(
   return {
     selectedFormation,
     formation,
+    eraFilter,
+    availablePoolCount,
     squad,
     activeSlotId,
     activeSlot,
@@ -160,6 +194,7 @@ export function useDraft(
     selectPlayer,
     closeDraftModal,
     changeFormation,
+    changeEraFilter,
     resetDraft,
   };
 }
