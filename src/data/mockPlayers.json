@@ -10,7 +10,14 @@
     "clubCode": "VAL",
     "countryCode": "ES",
     "jerseyNumber": 1,
-    "stats": { "pac": 56, "sho": 48, "pas": 82, "dri": 64, "def": 89, "phy": 84 }
+    "stats": {
+      "pac": 56,
+      "sho": 48,
+      "pas": 82,
+      "dri": 64,
+      "def": 89,
+      "phy": 84
+    }
   },
   {
     "id": "p-002",
@@ -23,7 +30,14 @@
     "clubCode": "LDN",
     "countryCode": "NO",
     "jerseyNumber": 4,
-    "stats": { "pac": 78, "sho": 52, "pas": 79, "dri": 72, "def": 87, "phy": 86 }
+    "stats": {
+      "pac": 78,
+      "sho": 52,
+      "pas": 79,
+      "dri": 72,
+      "def": 87,
+      "phy": 86
+    }
   },
   {
     "id": "p-003",
@@ -36,7 +50,14 @@
     "clubCode": "OSK",
     "countryCode": "JP",
     "jerseyNumber": 8,
-    "stats": { "pac": 82, "sho": 76, "pas": 88, "dri": 86, "def": 70, "phy": 74 }
+    "stats": {
+      "pac": 82,
+      "sho": 76,
+      "pas": 88,
+      "dri": 86,
+      "def": 70,
+      "phy": 74
+    }
   },
   {
     "id": "p-004",
@@ -49,7 +70,14 @@
     "clubCode": "PAR",
     "countryCode": "NG",
     "jerseyNumber": 9,
-    "stats": { "pac": 93, "sho": 89, "pas": 77, "dri": 86, "def": 42, "phy": 85 }
+    "stats": {
+      "pac": 93,
+      "sho": 89,
+      "pas": 77,
+      "dri": 86,
+      "def": 42,
+      "phy": 85
+    }
   },
   {
     "id": "p-005",
@@ -62,7 +90,14 @@
     "clubCode": "TUR",
     "countryCode": "IT",
     "jerseyNumber": 3,
-    "stats": { "pac": 85, "sho": 64, "pas": 81, "dri": 82, "def": 81, "phy": 75 }
+    "stats": {
+      "pac": 85,
+      "sho": 64,
+      "pas": 81,
+      "dri": 82,
+      "def": 81,
+      "phy": 75
+    }
   },
   {
     "id": "p-006",
@@ -75,7 +110,14 @@
     "clubCode": "DOR",
     "countryCode": "PL",
     "jerseyNumber": 13,
-    "stats": { "pac": 48, "sho": 40, "pas": 74, "dri": 55, "def": 88, "phy": 87 }
+    "stats": {
+      "pac": 48,
+      "sho": 40,
+      "pas": 74,
+      "dri": 55,
+      "def": 88,
+      "phy": 87
+    }
   },
   {
     "id": "p-007",
@@ -88,7 +130,14 @@
     "clubCode": "LIS",
     "countryCode": "PT",
     "jerseyNumber": 5,
-    "stats": { "pac": 80, "sho": 58, "pas": 80, "dri": 76, "def": 88, "phy": 85 }
+    "stats": {
+      "pac": 80,
+      "sho": 58,
+      "pas": 80,
+      "dri": 76,
+      "def": 88,
+      "phy": 85
+    }
   },
   {
     "id": "p-008",
@@ -101,7 +150,14 @@
     "clubCode": "MCR",
     "countryCode": "BE",
     "jerseyNumber": 14,
-    "stats": { "pac": 77, "sho": 84, "pas": 90, "dri": 85, "def": 74, "phy": 80 }
+    "stats": {
+      "pac": 77,
+      "sho": 84,
+      "pas": 90,
+      "dri": 85,
+      "def": 74,
+      "phy": 80
+    }
   },
   {
     "id": "p-009",
@@ -114,7 +170,14 @@
     "clubCode": "SEV",
     "countryCode": "UY",
     "jerseyNumber": 11,
-    "stats": { "pac": 86, "sho": 88, "pas": 82, "dri": 85, "def": 46, "phy": 79 }
+    "stats": {
+      "pac": 86,
+      "sho": 88,
+      "pas": 82,
+      "dri": 85,
+      "def": 46,
+      "phy": 79
+    }
   },
   {
     "id": "p-010",
@@ -127,7 +190,14 @@
     "clubCode": "MAR",
     "countryCode": "FR",
     "jerseyNumber": 2,
-    "stats": { "pac": 84, "sho": 60, "pas": 78, "dri": 77, "def": 82, "phy": 78 }
+    "stats": {
+      "pac": 84,
+      "sho": 60,
+      "pas": 78,
+      "dri": 77,
+      "def": 82,
+      "phy": 78
+    }
   },
   {
     "id": "p-011",
@@ -140,7 +210,14 @@
     "clubCode": "NAP",
     "countryCode": "IT",
     "jerseyNumber": 12,
-    "stats": { "pac": 50, "sho": 42, "pas": 71, "dri": 58, "def": 91, "phy": 88 }
+    "stats": {
+      "pac": 50,
+      "sho": 42,
+      "pas": 71,
+      "dri": 58,
+      "def": 91,
+      "phy": 88
+    }
   },
   {
     "id": "p-012",
@@ -153,7 +230,14 @@
     "clubCode": "AMS",
     "countryCode": "NL",
     "jerseyNumber": 6,
-    "stats": { "pac": 76, "sho": 62, "pas": 84, "dri": 78, "def": 89, "phy": 84 }
+    "stats": {
+      "pac": 76,
+      "sho": 62,
+      "pas": 84,
+      "dri": 78,
+      "def": 89,
+      "phy": 84
+    }
   },
   {
     "id": "p-013",
@@ -166,7 +250,14 @@
     "clubCode": "ZUR",
     "countryCode": "HR",
     "jerseyNumber": 10,
-    "stats": { "pac": 79, "sho": 85, "pas": 92, "dri": 90, "def": 61, "phy": 73 }
+    "stats": {
+      "pac": 79,
+      "sho": 85,
+      "pas": 92,
+      "dri": 90,
+      "def": 61,
+      "phy": 73
+    }
   },
   {
     "id": "p-014",
@@ -179,7 +270,14 @@
     "clubCode": "BAV",
     "countryCode": "GH",
     "jerseyNumber": 19,
-    "stats": { "pac": 91, "sho": 85, "pas": 72, "dri": 83, "def": 39, "phy": 86 }
+    "stats": {
+      "pac": 91,
+      "sho": 85,
+      "pas": 72,
+      "dri": 83,
+      "def": 39,
+      "phy": 86
+    }
   },
   {
     "id": "p-015",
@@ -192,7 +290,14 @@
     "clubCode": "BAV",
     "countryCode": "DE",
     "jerseyNumber": 16,
-    "stats": { "pac": 74, "sho": 79, "pas": 83, "dri": 79, "def": 81, "phy": 85 }
+    "stats": {
+      "pac": 74,
+      "sho": 79,
+      "pas": 83,
+      "dri": 79,
+      "def": 81,
+      "phy": 85
+    }
   },
   {
     "id": "p-016",
@@ -205,7 +310,14 @@
     "clubCode": "BUA",
     "countryCode": "AR",
     "jerseyNumber": 1,
-    "stats": { "pac": 60, "sho": 49, "pas": 84, "dri": 66, "def": 93, "phy": 90 }
+    "stats": {
+      "pac": 60,
+      "sho": 49,
+      "pas": 84,
+      "dri": 66,
+      "def": 93,
+      "phy": 90
+    }
   },
   {
     "id": "p-017",
@@ -218,7 +330,14 @@
     "clubCode": "TUR",
     "countryCode": "IT",
     "jerseyNumber": 4,
-    "stats": { "pac": 84, "sho": 63, "pas": 86, "dri": 82, "def": 95, "phy": 88 }
+    "stats": {
+      "pac": 84,
+      "sho": 63,
+      "pas": 86,
+      "dri": 82,
+      "def": 95,
+      "phy": 88
+    }
   },
   {
     "id": "p-018",
@@ -231,7 +350,14 @@
     "clubCode": "RIO",
     "countryCode": "BR",
     "jerseyNumber": 10,
-    "stats": { "pac": 88, "sho": 90, "pas": 95, "dri": 96, "def": 52, "phy": 76 }
+    "stats": {
+      "pac": 88,
+      "sho": 90,
+      "pas": 95,
+      "dri": 96,
+      "def": 52,
+      "phy": 76
+    }
   },
   {
     "id": "p-019",
@@ -244,7 +370,14 @@
     "clubCode": "PAR",
     "countryCode": "SN",
     "jerseyNumber": 7,
-    "stats": { "pac": 95, "sho": 92, "pas": 84, "dri": 93, "def": 44, "phy": 82 }
+    "stats": {
+      "pac": 95,
+      "sho": 92,
+      "pas": 84,
+      "dri": 93,
+      "def": 44,
+      "phy": 82
+    }
   },
   {
     "id": "p-020",
@@ -257,6 +390,1053 @@
     "clubCode": "VAL",
     "countryCode": "MX",
     "jerseyNumber": 9,
-    "stats": { "pac": 89, "sho": 93, "pas": 83, "dri": 90, "def": 45, "phy": 84 }
+    "stats": {
+      "pac": 89,
+      "sho": 93,
+      "pas": 83,
+      "dri": 90,
+      "def": 45,
+      "phy": 84
+    }
+  },
+  {
+    "id": "p-021",
+    "name": "Emil Lindqvist",
+    "shortName": "Lindqvist",
+    "position": "GK",
+    "rating": 83,
+    "era": "modern",
+    "tier": "gold",
+    "clubCode": "LDN",
+    "countryCode": "SE",
+    "jerseyNumber": 22,
+    "stats": {
+      "pac": 52,
+      "sho": 41,
+      "pas": 76,
+      "dri": 59,
+      "def": 84,
+      "phy": 82
+    }
+  },
+  {
+    "id": "p-022",
+    "name": "Gabriel Costa",
+    "shortName": "Costa",
+    "position": "GK",
+    "rating": 80,
+    "era": "modern",
+    "tier": "silver",
+    "clubCode": "RIO",
+    "countryCode": "BR",
+    "jerseyNumber": 12,
+    "stats": {
+      "pac": 50,
+      "sho": 39,
+      "pas": 74,
+      "dri": 56,
+      "def": 81,
+      "phy": 80
+    }
+  },
+  {
+    "id": "p-023",
+    "name": "Darius Mensah",
+    "shortName": "Mensah",
+    "position": "DEF",
+    "rating": 85,
+    "era": "modern",
+    "tier": "gold",
+    "clubCode": "LDN",
+    "countryCode": "GB",
+    "jerseyNumber": 5,
+    "stats": {
+      "pac": 82,
+      "sho": 54,
+      "pas": 78,
+      "dri": 75,
+      "def": 86,
+      "phy": 84
+    }
+  },
+  {
+    "id": "p-024",
+    "name": "Hugo Fernandez",
+    "shortName": "Fernandez",
+    "position": "DEF",
+    "rating": 82,
+    "era": "modern",
+    "tier": "silver",
+    "clubCode": "VAL",
+    "countryCode": "ES",
+    "jerseyNumber": 15,
+    "stats": {
+      "pac": 80,
+      "sho": 58,
+      "pas": 79,
+      "dri": 76,
+      "def": 83,
+      "phy": 79
+    }
+  },
+  {
+    "id": "p-025",
+    "name": "Youssef Benali",
+    "shortName": "Benali",
+    "position": "DEF",
+    "rating": 86,
+    "era": "modern",
+    "tier": "gold",
+    "clubCode": "PAR",
+    "countryCode": "MA",
+    "jerseyNumber": 2,
+    "stats": {
+      "pac": 90,
+      "sho": 68,
+      "pas": 82,
+      "dri": 83,
+      "def": 82,
+      "phy": 77
+    }
+  },
+  {
+    "id": "p-026",
+    "name": "Marco De Luca",
+    "shortName": "De Luca",
+    "position": "MID",
+    "rating": 87,
+    "era": "modern",
+    "tier": "elite",
+    "clubCode": "TUR",
+    "countryCode": "IT",
+    "jerseyNumber": 6,
+    "stats": {
+      "pac": 79,
+      "sho": 74,
+      "pas": 90,
+      "dri": 87,
+      "def": 79,
+      "phy": 76
+    }
+  },
+  {
+    "id": "p-027",
+    "name": "Julian Weber",
+    "shortName": "Weber",
+    "position": "MID",
+    "rating": 84,
+    "era": "modern",
+    "tier": "gold",
+    "clubCode": "BAV",
+    "countryCode": "DE",
+    "jerseyNumber": 18,
+    "stats": {
+      "pac": 76,
+      "sho": 78,
+      "pas": 85,
+      "dri": 82,
+      "def": 78,
+      "phy": 82
+    }
+  },
+  {
+    "id": "p-028",
+    "name": "Nolan Mercier",
+    "shortName": "Mercier",
+    "position": "MID",
+    "rating": 86,
+    "era": "modern",
+    "tier": "gold",
+    "clubCode": "PAR",
+    "countryCode": "FR",
+    "jerseyNumber": 10,
+    "stats": {
+      "pac": 83,
+      "sho": 82,
+      "pas": 87,
+      "dri": 89,
+      "def": 62,
+      "phy": 71
+    }
+  },
+  {
+    "id": "p-029",
+    "name": "Min-Jun Seo",
+    "shortName": "Seo",
+    "position": "MID",
+    "rating": 81,
+    "era": "modern",
+    "tier": "silver",
+    "clubCode": "OSK",
+    "countryCode": "KR",
+    "jerseyNumber": 17,
+    "stats": {
+      "pac": 84,
+      "sho": 73,
+      "pas": 82,
+      "dri": 83,
+      "def": 67,
+      "phy": 72
+    }
+  },
+  {
+    "id": "p-030",
+    "name": "Alvaro Delgado",
+    "shortName": "Delgado",
+    "position": "FWD",
+    "rating": 87,
+    "era": "modern",
+    "tier": "elite",
+    "clubCode": "VAL",
+    "countryCode": "ES",
+    "jerseyNumber": 7,
+    "stats": {
+      "pac": 88,
+      "sho": 86,
+      "pas": 83,
+      "dri": 88,
+      "def": 48,
+      "phy": 73
+    }
+  },
+  {
+    "id": "p-031",
+    "name": "Tiago Monteiro",
+    "shortName": "Monteiro",
+    "position": "FWD",
+    "rating": 84,
+    "era": "modern",
+    "tier": "gold",
+    "clubCode": "LIS",
+    "countryCode": "PT",
+    "jerseyNumber": 11,
+    "stats": {
+      "pac": 89,
+      "sho": 83,
+      "pas": 79,
+      "dri": 86,
+      "def": 41,
+      "phy": 75
+    }
+  },
+  {
+    "id": "p-032",
+    "name": "Tariq Haddad",
+    "shortName": "Haddad",
+    "position": "FWD",
+    "rating": 79,
+    "era": "modern",
+    "tier": "bronze",
+    "clubCode": "PAR",
+    "countryCode": "FR",
+    "jerseyNumber": 27,
+    "stats": {
+      "pac": 86,
+      "sho": 78,
+      "pas": 73,
+      "dri": 81,
+      "def": 37,
+      "phy": 76
+    }
+  },
+  {
+    "id": "p-033",
+    "name": "Mateus Ribeiro",
+    "shortName": "Ribeiro",
+    "position": "FWD",
+    "rating": 85,
+    "era": "modern",
+    "tier": "gold",
+    "clubCode": "RIO",
+    "countryCode": "BR",
+    "jerseyNumber": 20,
+    "stats": {
+      "pac": 91,
+      "sho": 82,
+      "pas": 80,
+      "dri": 89,
+      "def": 40,
+      "phy": 70
+    }
+  },
+  {
+    "id": "p-034",
+    "name": "Giacomo Moretti",
+    "shortName": "Moretti",
+    "position": "GK",
+    "rating": 85,
+    "era": "2000s",
+    "tier": "gold",
+    "clubCode": "TUR",
+    "countryCode": "IT",
+    "jerseyNumber": 1,
+    "stats": {
+      "pac": 46,
+      "sho": 38,
+      "pas": 71,
+      "dri": 54,
+      "def": 87,
+      "phy": 85
+    }
+  },
+  {
+    "id": "p-035",
+    "name": "Pascal Lefevre",
+    "shortName": "Lefevre",
+    "position": "GK",
+    "rating": 81,
+    "era": "2000s",
+    "tier": "silver",
+    "clubCode": "MAR",
+    "countryCode": "FR",
+    "jerseyNumber": 16,
+    "stats": {
+      "pac": 47,
+      "sho": 36,
+      "pas": 69,
+      "dri": 52,
+      "def": 82,
+      "phy": 81
+    }
+  },
+  {
+    "id": "p-036",
+    "name": "Lukas Brandt",
+    "shortName": "Brandt",
+    "position": "DEF",
+    "rating": 85,
+    "era": "2000s",
+    "tier": "gold",
+    "clubCode": "DOR",
+    "countryCode": "DE",
+    "jerseyNumber": 4,
+    "stats": {
+      "pac": 75,
+      "sho": 53,
+      "pas": 76,
+      "dri": 71,
+      "def": 86,
+      "phy": 87
+    }
+  },
+  {
+    "id": "p-037",
+    "name": "Gareth Owen",
+    "shortName": "Owen",
+    "position": "DEF",
+    "rating": 86,
+    "era": "2000s",
+    "tier": "gold",
+    "clubCode": "MCR",
+    "countryCode": "GB",
+    "jerseyNumber": 6,
+    "stats": {
+      "pac": 79,
+      "sho": 50,
+      "pas": 75,
+      "dri": 72,
+      "def": 87,
+      "phy": 88
+    }
+  },
+  {
+    "id": "p-038",
+    "name": "Esteban Paredes",
+    "shortName": "Paredes",
+    "position": "DEF",
+    "rating": 82,
+    "era": "2000s",
+    "tier": "silver",
+    "clubCode": "SEV",
+    "countryCode": "ES",
+    "jerseyNumber": 3,
+    "stats": {
+      "pac": 81,
+      "sho": 59,
+      "pas": 78,
+      "dri": 75,
+      "def": 82,
+      "phy": 79
+    }
+  },
+  {
+    "id": "p-039",
+    "name": "Fabio Rinaldi",
+    "shortName": "Rinaldi",
+    "position": "MID",
+    "rating": 87,
+    "era": "2000s",
+    "tier": "elite",
+    "clubCode": "NAP",
+    "countryCode": "IT",
+    "jerseyNumber": 21,
+    "stats": {
+      "pac": 71,
+      "sho": 81,
+      "pas": 93,
+      "dri": 86,
+      "def": 68,
+      "phy": 69
+    }
+  },
+  {
+    "id": "p-040",
+    "name": "Joao Ferreira",
+    "shortName": "Ferreira",
+    "position": "MID",
+    "rating": 85,
+    "era": "2000s",
+    "tier": "gold",
+    "clubCode": "LIS",
+    "countryCode": "PT",
+    "jerseyNumber": 8,
+    "stats": {
+      "pac": 80,
+      "sho": 79,
+      "pas": 87,
+      "dri": 85,
+      "def": 67,
+      "phy": 74
+    }
+  },
+  {
+    "id": "p-041",
+    "name": "Jean-Luc Bernard",
+    "shortName": "Bernard",
+    "position": "MID",
+    "rating": 84,
+    "era": "2000s",
+    "tier": "gold",
+    "clubCode": "MAR",
+    "countryCode": "FR",
+    "jerseyNumber": 4,
+    "stats": {
+      "pac": 75,
+      "sho": 69,
+      "pas": 80,
+      "dri": 76,
+      "def": 85,
+      "phy": 86
+    }
+  },
+  {
+    "id": "p-042",
+    "name": "Jakub Zielinski",
+    "shortName": "Zielinski",
+    "position": "MID",
+    "rating": 80,
+    "era": "2000s",
+    "tier": "silver",
+    "clubCode": "DOR",
+    "countryCode": "PL",
+    "jerseyNumber": 15,
+    "stats": {
+      "pac": 78,
+      "sho": 74,
+      "pas": 81,
+      "dri": 79,
+      "def": 72,
+      "phy": 77
+    }
+  },
+  {
+    "id": "p-043",
+    "name": "Callum Reid",
+    "shortName": "Reid",
+    "position": "FWD",
+    "rating": 86,
+    "era": "2000s",
+    "tier": "gold",
+    "clubCode": "MCR",
+    "countryCode": "GB",
+    "jerseyNumber": 9,
+    "stats": {
+      "pac": 84,
+      "sho": 87,
+      "pas": 79,
+      "dri": 82,
+      "def": 51,
+      "phy": 85
+    }
+  },
+  {
+    "id": "p-044",
+    "name": "Nicolas Benitez",
+    "shortName": "Benitez",
+    "position": "FWD",
+    "rating": 85,
+    "era": "2000s",
+    "tier": "gold",
+    "clubCode": "SEV",
+    "countryCode": "AR",
+    "jerseyNumber": 10,
+    "stats": {
+      "pac": 83,
+      "sho": 86,
+      "pas": 82,
+      "dri": 86,
+      "def": 44,
+      "phy": 77
+    }
+  },
+  {
+    "id": "p-045",
+    "name": "Sander Vermeulen",
+    "shortName": "Vermeulen",
+    "position": "FWD",
+    "rating": 82,
+    "era": "2000s",
+    "tier": "silver",
+    "clubCode": "AMS",
+    "countryCode": "NL",
+    "jerseyNumber": 19,
+    "stats": {
+      "pac": 81,
+      "sho": 85,
+      "pas": 74,
+      "dri": 78,
+      "def": 40,
+      "phy": 83
+    }
+  },
+  {
+    "id": "p-046",
+    "name": "Andre Kouassi",
+    "shortName": "Kouassi",
+    "position": "FWD",
+    "rating": 88,
+    "era": "2000s",
+    "tier": "elite",
+    "clubCode": "LDN",
+    "countryCode": "CM",
+    "jerseyNumber": 11,
+    "stats": {
+      "pac": 86,
+      "sho": 88,
+      "pas": 76,
+      "dri": 83,
+      "def": 48,
+      "phy": 91
+    }
+  },
+  {
+    "id": "p-047",
+    "name": "Hans Krueger",
+    "shortName": "Krueger",
+    "position": "GK",
+    "rating": 87,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "BAV",
+    "countryCode": "DE",
+    "jerseyNumber": 1,
+    "stats": {
+      "pac": 45,
+      "sho": 39,
+      "pas": 68,
+      "dri": 53,
+      "def": 89,
+      "phy": 88
+    }
+  },
+  {
+    "id": "p-048",
+    "name": "Pieter De Vries",
+    "shortName": "De Vries",
+    "position": "GK",
+    "rating": 84,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "AMS",
+    "countryCode": "NL",
+    "jerseyNumber": 1,
+    "stats": {
+      "pac": 48,
+      "sho": 40,
+      "pas": 78,
+      "dri": 57,
+      "def": 85,
+      "phy": 83
+    }
+  },
+  {
+    "id": "p-049",
+    "name": "Paolo Conti",
+    "shortName": "Conti",
+    "position": "DEF",
+    "rating": 88,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "NAP",
+    "countryCode": "IT",
+    "jerseyNumber": 5,
+    "stats": {
+      "pac": 77,
+      "sho": 51,
+      "pas": 79,
+      "dri": 73,
+      "def": 90,
+      "phy": 86
+    }
+  },
+  {
+    "id": "p-050",
+    "name": "Markus Hoffman",
+    "shortName": "Hoffman",
+    "position": "DEF",
+    "rating": 86,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "BAV",
+    "countryCode": "DE",
+    "jerseyNumber": 3,
+    "stats": {
+      "pac": 78,
+      "sho": 60,
+      "pas": 80,
+      "dri": 74,
+      "def": 87,
+      "phy": 86
+    }
+  },
+  {
+    "id": "p-051",
+    "name": "Laurent Dubois",
+    "shortName": "Dubois",
+    "position": "DEF",
+    "rating": 85,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "MAR",
+    "countryCode": "FR",
+    "jerseyNumber": 8,
+    "stats": {
+      "pac": 79,
+      "sho": 55,
+      "pas": 76,
+      "dri": 74,
+      "def": 86,
+      "phy": 88
+    }
+  },
+  {
+    "id": "p-052",
+    "name": "Zoran Kovac",
+    "shortName": "Kovac",
+    "position": "DEF",
+    "rating": 82,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "ZUR",
+    "countryCode": "HR",
+    "jerseyNumber": 2,
+    "stats": {
+      "pac": 74,
+      "sho": 52,
+      "pas": 74,
+      "dri": 70,
+      "def": 83,
+      "phy": 85
+    }
+  },
+  {
+    "id": "p-053",
+    "name": "Daan Hendriks",
+    "shortName": "Hendriks",
+    "position": "MID",
+    "rating": 87,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "AMS",
+    "countryCode": "NL",
+    "jerseyNumber": 8,
+    "stats": {
+      "pac": 78,
+      "sho": 82,
+      "pas": 89,
+      "dri": 86,
+      "def": 72,
+      "phy": 79
+    }
+  },
+  {
+    "id": "p-054",
+    "name": "Enzo Lombardi",
+    "shortName": "Lombardi",
+    "position": "MID",
+    "rating": 86,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "NAP",
+    "countryCode": "IT",
+    "jerseyNumber": 10,
+    "stats": {
+      "pac": 80,
+      "sho": 83,
+      "pas": 88,
+      "dri": 89,
+      "def": 56,
+      "phy": 68
+    }
+  },
+  {
+    "id": "p-055",
+    "name": "Cesar Villalobos",
+    "shortName": "Villalobos",
+    "position": "MID",
+    "rating": 83,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "SEV",
+    "countryCode": "ES",
+    "jerseyNumber": 14,
+    "stats": {
+      "pac": 73,
+      "sho": 76,
+      "pas": 86,
+      "dri": 81,
+      "def": 76,
+      "phy": 78
+    }
+  },
+  {
+    "id": "p-056",
+    "name": "Joris Peeters",
+    "shortName": "Peeters",
+    "position": "FWD",
+    "rating": 84,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "AMS",
+    "countryCode": "NL",
+    "jerseyNumber": 9,
+    "stats": {
+      "pac": 85,
+      "sho": 86,
+      "pas": 79,
+      "dri": 84,
+      "def": 42,
+      "phy": 80
+    }
+  },
+  {
+    "id": "p-057",
+    "name": "Martin Delgado",
+    "shortName": "Delgado",
+    "position": "FWD",
+    "rating": 88,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "BUA",
+    "countryCode": "AR",
+    "jerseyNumber": 9,
+    "stats": {
+      "pac": 84,
+      "sho": 92,
+      "pas": 77,
+      "dri": 82,
+      "def": 45,
+      "phy": 88
+    }
+  },
+  {
+    "id": "p-058",
+    "name": "Bruno Tavares",
+    "shortName": "Tavares",
+    "position": "FWD",
+    "rating": 87,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "RIO",
+    "countryCode": "BR",
+    "jerseyNumber": 11,
+    "stats": {
+      "pac": 89,
+      "sho": 88,
+      "pas": 79,
+      "dri": 90,
+      "def": 38,
+      "phy": 73
+    }
+  },
+  {
+    "id": "p-059",
+    "name": "Alen Babic",
+    "shortName": "Babic",
+    "position": "FWD",
+    "rating": 83,
+    "era": "90s",
+    "tier": "vintage",
+    "clubCode": "ZUR",
+    "countryCode": "HR",
+    "jerseyNumber": 18,
+    "stats": {
+      "pac": 82,
+      "sho": 85,
+      "pas": 78,
+      "dri": 83,
+      "def": 43,
+      "phy": 78
+    }
+  },
+  {
+    "id": "p-060",
+    "name": "Lev Morozov",
+    "shortName": "Morozov",
+    "position": "GK",
+    "rating": 94,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "ZUR",
+    "countryCode": "PL",
+    "jerseyNumber": 1,
+    "stats": {
+      "pac": 58,
+      "sho": 46,
+      "pas": 80,
+      "dri": 63,
+      "def": 95,
+      "phy": 92
+    }
+  },
+  {
+    "id": "p-061",
+    "name": "Diogo Andrade",
+    "shortName": "Andrade",
+    "position": "GK",
+    "rating": 90,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "LIS",
+    "countryCode": "PT",
+    "jerseyNumber": 1,
+    "stats": {
+      "pac": 55,
+      "sho": 44,
+      "pas": 81,
+      "dri": 61,
+      "def": 91,
+      "phy": 87
+    }
+  },
+  {
+    "id": "p-062",
+    "name": "Franz Becker",
+    "shortName": "Becker",
+    "position": "DEF",
+    "rating": 94,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "BAV",
+    "countryCode": "DE",
+    "jerseyNumber": 5,
+    "stats": {
+      "pac": 85,
+      "sho": 69,
+      "pas": 89,
+      "dri": 86,
+      "def": 94,
+      "phy": 87
+    }
+  },
+  {
+    "id": "p-063",
+    "name": "Sergio Alcaraz",
+    "shortName": "Alcaraz",
+    "position": "DEF",
+    "rating": 91,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "VAL",
+    "countryCode": "ES",
+    "jerseyNumber": 4,
+    "stats": {
+      "pac": 82,
+      "sho": 62,
+      "pas": 82,
+      "dri": 78,
+      "def": 92,
+      "phy": 90
+    }
+  },
+  {
+    "id": "p-064",
+    "name": "Marcelo Duarte",
+    "shortName": "Duarte",
+    "position": "DEF",
+    "rating": 92,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "RIO",
+    "countryCode": "BR",
+    "jerseyNumber": 6,
+    "stats": {
+      "pac": 92,
+      "sho": 79,
+      "pas": 86,
+      "dri": 87,
+      "def": 88,
+      "phy": 85
+    }
+  },
+  {
+    "id": "p-065",
+    "name": "Marek Novak",
+    "shortName": "Novak",
+    "position": "DEF",
+    "rating": 89,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "AMS",
+    "countryCode": "NL",
+    "jerseyNumber": 2,
+    "stats": {
+      "pac": 83,
+      "sho": 64,
+      "pas": 84,
+      "dri": 81,
+      "def": 90,
+      "phy": 86
+    }
+  },
+  {
+    "id": "p-066",
+    "name": "Sebastien Laurent",
+    "shortName": "Laurent",
+    "position": "MID",
+    "rating": 94,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "TUR",
+    "countryCode": "FR",
+    "jerseyNumber": 10,
+    "stats": {
+      "pac": 84,
+      "sho": 89,
+      "pas": 95,
+      "dri": 94,
+      "def": 68,
+      "phy": 80
+    }
+  },
+  {
+    "id": "p-067",
+    "name": "Arthur Whitfield",
+    "shortName": "Whitfield",
+    "position": "MID",
+    "rating": 91,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "MCR",
+    "countryCode": "GB",
+    "jerseyNumber": 8,
+    "stats": {
+      "pac": 82,
+      "sho": 88,
+      "pas": 92,
+      "dri": 87,
+      "def": 79,
+      "phy": 86
+    }
+  },
+  {
+    "id": "p-068",
+    "name": "Rafael Ortiz",
+    "shortName": "Ortiz",
+    "position": "MID",
+    "rating": 90,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "VAL",
+    "countryCode": "ES",
+    "jerseyNumber": 6,
+    "stats": {
+      "pac": 79,
+      "sho": 81,
+      "pas": 94,
+      "dri": 90,
+      "def": 74,
+      "phy": 73
+    }
+  },
+  {
+    "id": "p-069",
+    "name": "Willem Bakker",
+    "shortName": "Bakker",
+    "position": "MID",
+    "rating": 92,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "AMS",
+    "countryCode": "NL",
+    "jerseyNumber": 14,
+    "stats": {
+      "pac": 89,
+      "sho": 87,
+      "pas": 93,
+      "dri": 95,
+      "def": 58,
+      "phy": 75
+    }
+  },
+  {
+    "id": "p-070",
+    "name": "Valentin Sosa",
+    "shortName": "Sosa",
+    "position": "FWD",
+    "rating": 95,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "BUA",
+    "countryCode": "AR",
+    "jerseyNumber": 10,
+    "stats": {
+      "pac": 92,
+      "sho": 94,
+      "pas": 91,
+      "dri": 97,
+      "def": 42,
+      "phy": 77
+    }
+  },
+  {
+    "id": "p-071",
+    "name": "Nuno Almeida",
+    "shortName": "Almeida",
+    "position": "FWD",
+    "rating": 92,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "LIS",
+    "countryCode": "PT",
+    "jerseyNumber": 9,
+    "stats": {
+      "pac": 93,
+      "sho": 94,
+      "pas": 82,
+      "dri": 89,
+      "def": 44,
+      "phy": 86
+    }
+  },
+  {
+    "id": "p-072",
+    "name": "Lorenzo Bianchi",
+    "shortName": "Bianchi",
+    "position": "FWD",
+    "rating": 90,
+    "era": "icon",
+    "tier": "icon",
+    "clubCode": "TUR",
+    "countryCode": "IT",
+    "jerseyNumber": 11,
+    "stats": {
+      "pac": 86,
+      "sho": 91,
+      "pas": 88,
+      "dri": 92,
+      "def": 43,
+      "phy": 74
+    }
   }
 ]
