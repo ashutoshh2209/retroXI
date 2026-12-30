@@ -1,4 +1,29 @@
-import type { FormationSlotDefinition, Player } from '../types/player';
+import type {
+  Era,
+  EraFilter,
+  FormationSlotDefinition,
+  Player,
+} from '../types/player';
+
+export function matchesEraFilter(era: Era, eraFilter: EraFilter): boolean {
+  if (eraFilter === 'all') {
+    return true;
+  }
+  if (eraFilter === 'vintage') {
+    return era === '2000s' || era === '90s';
+  }
+  return era === eraFilter;
+}
+
+export function filterPlayersByEra(
+  players: readonly Player[],
+  eraFilter: EraFilter,
+): Player[] {
+  if (eraFilter === 'all') {
+    return [...players];
+  }
+  return players.filter((player) => matchesEraFilter(player.era, eraFilter));
+}
 
 function shuffle<T>(items: readonly T[], rng: () => number): T[] {
   const copy = [...items];
@@ -11,10 +36,11 @@ function shuffle<T>(items: readonly T[], rng: () => number): T[] {
 
 /**
  * Generate a shuffled draft pool of up to `count` undrafted candidate players
- * for a given formation slot.
+ * for a given formation slot, optionally scoped to an `EraFilter`.
  *
  * Prioritizes exact `position` matches and gracefully fills remaining slots
- * from other undrafted players when fewer than `count` exact matches remain.
+ * from other undrafted players in the filtered pool when fewer than `count`
+ * exact matches remain.
  */
 export function getDraftPool(
   players: readonly Player[],
@@ -22,6 +48,7 @@ export function getDraftPool(
   alreadyDraftedIds: ReadonlySet<string> | readonly string[],
   count = 5,
   rng: () => number = Math.random,
+  eraFilter: EraFilter = 'all',
 ): Player[] {
   if (count <= 0) {
     return [];
@@ -37,6 +64,9 @@ export function getDraftPool(
 
   for (const player of players) {
     if (draftedSet.has(player.id)) {
+      continue;
+    }
+    if (!matchesEraFilter(player.era, eraFilter)) {
       continue;
     }
     if (player.position === slot.position) {

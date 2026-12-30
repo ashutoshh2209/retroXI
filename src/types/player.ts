@@ -4,6 +4,8 @@
 
 export type Era = 'modern' | '2000s' | '90s' | 'icon';
 
+export type EraFilter = 'all' | 'modern' | 'vintage' | 'icon';
+
 export type CardTier = 'bronze' | 'silver' | 'gold' | 'vintage' | 'elite' | 'icon';
 
 export type Position = 'GK' | 'DEF' | 'MID' | 'FWD';
