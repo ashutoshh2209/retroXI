@@ -3,6 +3,7 @@ export interface DraftToolbarProps {
   totalSlots?: number;
   canReroll?: boolean;
   onReroll?: () => void;
+  onSimulateMatch?: () => void;
   onReset: () => void;
 }
 
@@ -11,6 +12,7 @@ export function DraftToolbar({
   totalSlots = 11,
   canReroll = false,
   onReroll,
+  onSimulateMatch,
   onReset,
 }: DraftToolbarProps) {
   const pct = totalSlots > 0 ? Math.min(100, (draftedCount / totalSlots) * 100) : 0;
@@ -54,7 +56,22 @@ export function DraftToolbar({
       </div>
 
       {/* Actions */}
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 flex-wrap items-center gap-2">
+        {onSimulateMatch && (
+          <button
+            type="button"
+            onClick={onSimulateMatch}
+            disabled={!isComplete}
+            title={
+              isComplete
+                ? 'Simulate a match with your completed XI'
+                : `Draft all ${totalSlots} players to unlock match simulation`
+            }
+            className="cursor-pointer rounded-xl border border-amber-400/50 bg-amber-400/20 px-3.5 py-2 text-xs font-bold tracking-wide text-amber-200 uppercase transition hover:border-amber-300 hover:bg-amber-400/30 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+          >
+            Simulate Match
+          </button>
+        )}
         {onReroll && (
           <button
             type="button"

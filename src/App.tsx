@@ -1,15 +1,21 @@
+import { useCallback, useState } from 'react';
 import { ChemistryLinks } from './components/ChemistryLinks';
 import { DraftPickerModal } from './components/DraftPickerModal';
 import { DraftToolbar } from './components/DraftToolbar';
 import { EraFilterToggle } from './components/EraFilterToggle';
 import { FootballPitch } from './components/FootballPitch';
 import { FormationSelector } from './components/FormationSelector';
+import { MatchSimulatorModal } from './components/MatchSimulatorModal';
 import { PitchSlot } from './components/PitchSlot';
 import { SquadStatsBar } from './components/SquadStatsBar';
 import { FORMATIONS } from './data/formations';
 import rawPlayers from './data/mockPlayers.json';
 import { useDraft } from './hooks/useDraft';
 import type { Player } from './types/player';
+import {
+  simulateMatch,
+  type MatchSimulationResult,
+} from './utils/matchEngine';
 
 const PLAYERS = rawPlayers as Player[];
 
@@ -42,6 +48,18 @@ function App() {
     changeEraFilter,
     resetDraft,
   } = useDraft(PLAYERS);
+
+  const [matchResult, setMatchResult] = useState<MatchSimulationResult | null>(
+    null,
+  );
+
+  const handleSimulateMatch = useCallback(() => {
+    setMatchResult(simulateMatch(squadRating, chemistry));
+  }, [squadRating, chemistry]);
+
+  const handleCloseMatch = useCallback(() => {
+    setMatchResult(null);
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
@@ -86,7 +104,7 @@ function App() {
           <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             <span className="text-xs font-medium tracking-wide text-emerald-300">
-              Phase 6 &middot; Era Filters
+              v1.0 &middot; Playable
             </span>
           </div>
         </div>
@@ -164,6 +182,7 @@ function App() {
             totalSlots={formation.slots.length}
             canReroll={activeSlot !== null}
             onReroll={rerollPool}
+            onSimulateMatch={handleSimulateMatch}
             onReset={resetDraft}
           />
 
@@ -200,6 +219,15 @@ function App() {
           onSelect={selectPlayer}
           onClose={closeDraftModal}
           onReroll={rerollPool}
+        />
+      )}
+
+      {/* Match Simulator Modal */}
+      {matchResult && (
+        <MatchSimulatorModal
+          result={matchResult}
+          onPlayAgain={handleSimulateMatch}
+          onClose={handleCloseMatch}
         />
       )}
 
