@@ -311,6 +311,68 @@
   border-width: 2px;
 }
 
+@keyframes retro-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes retro-card-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(1px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes retro-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes retro-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.retro-backdrop-in {
+  animation: retro-backdrop-in 180ms ease-out both;
+}
+
+.retro-panel-in {
+  animation: retro-panel-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.retro-card-reveal {
+  animation: retro-card-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.retro-card-land {
+  animation: retro-card-land 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .retro-card,
   .retro-card__shine {
@@ -319,5 +381,12 @@
 
   .retro-card:hover {
     transform: none;
+  }
+
+  .retro-backdrop-in,
+  .retro-panel-in,
+  .retro-card-reveal,
+  .retro-card-land {
+    animation: none;
   }
 }

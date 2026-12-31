@@ -40,9 +40,9 @@ export function DraftPickerModal({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 backdrop-blur-sm sm:p-6"
+      className="retro-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 backdrop-blur-sm sm:p-6"
     >
-      <div className="flex max-h-[92vh] w-full max-w-[1320px] flex-col overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)]">
+      <div className="retro-panel-in flex max-h-[92vh] w-full max-w-[1320px] flex-col overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)]">
         {/* Modal Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-4 sm:px-7">
           <div>
@@ -102,10 +102,11 @@ export function DraftPickerModal({
             </div>
           ) : (
             <div className="flex flex-wrap items-stretch justify-center gap-4 sm:gap-5">
-              {candidates.map((player) => (
+              {candidates.map((player, index) => (
                 <div
                   key={player.id}
-                  className="flex flex-col items-center gap-2 transition-transform duration-200 hover:-translate-y-1.5"
+                  style={{ animationDelay: `${index * 55}ms` }}
+                  className="retro-card-reveal flex flex-col items-center gap-2 transition-transform duration-200 hover:-translate-y-1.5"
                 >
                   <PlayerCard
                     player={player}

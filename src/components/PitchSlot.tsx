@@ -37,12 +37,14 @@ export function PitchSlot({
       }}
     >
       {player ? (
-        <MiniPlayerCard
-          player={player}
-          slotLabel={slot.label}
-          selected={selected}
-          onClick={() => onSelect(slot.slotId)}
-        />
+        <div key={player.id} className="retro-card-land">
+          <MiniPlayerCard
+            player={player}
+            slotLabel={slot.label}
+            selected={selected}
+            onClick={() => onSelect(slot.slotId)}
+          />
+        </div>
       ) : (
         <button
           type="button"
