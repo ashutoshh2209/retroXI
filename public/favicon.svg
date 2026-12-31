@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rx-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="rx-gold" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#rx-bg)" stroke="url(#rx-gold)" stroke-width="2.5" />
+  <rect x="7" y="7" width="50" height="50" rx="10" stroke="rgba(251,191,36,0.28)" stroke-width="1" />
+  <text x="32" y="42" text-anchor="middle" font-family="Arial Narrow, Impact, sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="url(#rx-gold)">XI</text>
+</svg>
