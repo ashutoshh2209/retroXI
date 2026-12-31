@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/ashutoshh2209/fantasy-football-team-draft-#readme",
   "dependencies": {
+    "html-to-image": "^2.3.99",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

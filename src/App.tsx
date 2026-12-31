@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { toPng } from 'html-to-image';
 import { ChemistryLinks } from './components/ChemistryLinks';
 import { DraftPickerModal } from './components/DraftPickerModal';
 import { DraftToolbar } from './components/DraftToolbar';
@@ -52,6 +53,9 @@ function App() {
   const [matchResult, setMatchResult] = useState<MatchSimulationResult | null>(
     null,
   );
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportNotice, setExportNotice] = useState<string | null>(null);
+  const exportRef = useRef<HTMLDivElement | null>(null);
 
   const handleSimulateMatch = useCallback(() => {
     setMatchResult(simulateMatch(squadRating, chemistry));
@@ -60,6 +64,34 @@ function App() {
   const handleCloseMatch = useCallback(() => {
     setMatchResult(null);
   }, []);
+
+  const handleExportPng = useCallback(async () => {
+    const node = exportRef.current;
+    if (!node || isExporting) {
+      return;
+    }
+
+    setIsExporting(true);
+    setExportNotice(null);
+
+    try {
+      const dataUrl = await toPng(node, {
+        cacheBust: true,
+        pixelRatio: 2,
+        backgroundColor: '#020617',
+      });
+
+      const link = document.createElement('a');
+      link.download = `retroxi-${formation.id}-squad.png`;
+      link.href = dataUrl;
+      link.click();
+      setExportNotice(`Saved retroxi-${formation.id}-squad.png`);
+    } catch {
+      setExportNotice('Could not export PNG. Try again in a moment.');
+    } finally {
+      setIsExporting(false);
+    }
+  }, [formation.id, isExporting]);
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
@@ -169,44 +201,62 @@ function App() {
             </div>
           </section>
 
-          {/* Live Squad Rating & Chemistry */}
-          <SquadStatsBar
-            rating={squadRating}
-            chemistry={chemistry}
-            linkCounts={chemistryCounts}
-          />
-
           {/* Draft Progress & Controls */}
           <DraftToolbar
             draftedCount={draftedCount}
             totalSlots={formation.slots.length}
             canReroll={activeSlot !== null}
+            isExporting={isExporting}
             onReroll={rerollPool}
+            onExportPng={handleExportPng}
             onSimulateMatch={handleSimulateMatch}
             onReset={resetDraft}
           />
 
-          {/* Interactive Football Pitch */}
-          <section aria-label={`${formation.name} formation pitch`} className="pb-4">
-            <FootballPitch
-              overlay={
-                <ChemistryLinks
-                  slots={formation.slots}
-                  links={chemistryLinks}
-                />
-              }
+          {exportNotice && (
+            <p
+              role="status"
+              aria-live="polite"
+              className="text-right text-xs font-medium text-cyan-300"
             >
-              {formation.slots.map((slot) => (
-                <PitchSlot
-                  key={slot.slotId}
-                  slot={slot}
-                  player={squad[slot.slotId] ?? null}
-                  selected={activeSlotId === slot.slotId}
-                  onSelect={openSlotDraft}
-                />
-              ))}
-            </FootballPitch>
-          </section>
+              {exportNotice}
+            </p>
+          )}
+
+          {/* Shareable Snapshot Region: Stats Bar + Pitch */}
+          <div
+            ref={exportRef}
+            className="flex flex-col gap-5 rounded-3xl bg-slate-950 p-2 sm:p-3"
+          >
+            {/* Live Squad Rating & Chemistry */}
+            <SquadStatsBar
+              rating={squadRating}
+              chemistry={chemistry}
+              linkCounts={chemistryCounts}
+            />
+
+            {/* Interactive Football Pitch */}
+            <section aria-label={`${formation.name} formation pitch`} className="pb-2">
+              <FootballPitch
+                overlay={
+                  <ChemistryLinks
+                    slots={formation.slots}
+                    links={chemistryLinks}
+                  />
+                }
+              >
+                {formation.slots.map((slot) => (
+                  <PitchSlot
+                    key={slot.slotId}
+                    slot={slot}
+                    player={squad[slot.slotId] ?? null}
+                    selected={activeSlotId === slot.slotId}
+                    onSelect={openSlotDraft}
+                  />
+                ))}
+              </FootballPitch>
+            </section>
+          </div>
         </div>
       </main>
 

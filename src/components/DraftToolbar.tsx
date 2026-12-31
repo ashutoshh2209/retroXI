@@ -2,7 +2,9 @@ export interface DraftToolbarProps {
   draftedCount: number;
   totalSlots?: number;
   canReroll?: boolean;
+  isExporting?: boolean;
   onReroll?: () => void;
+  onExportPng?: () => void;
   onSimulateMatch?: () => void;
   onReset: () => void;
 }
@@ -11,7 +13,9 @@ export function DraftToolbar({
   draftedCount,
   totalSlots = 11,
   canReroll = false,
+  isExporting = false,
   onReroll,
+  onExportPng,
   onSimulateMatch,
   onReset,
 }: DraftToolbarProps) {
@@ -57,6 +61,21 @@ export function DraftToolbar({
 
       {/* Actions */}
       <div className="flex shrink-0 flex-wrap items-center gap-2">
+        {onExportPng && (
+          <button
+            type="button"
+            onClick={onExportPng}
+            disabled={draftedCount === 0 || isExporting}
+            title={
+              draftedCount === 0
+                ? 'Draft at least one player to export a PNG'
+                : 'Download your squad stats and pitch as a PNG image'
+            }
+            className="cursor-pointer rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold tracking-wide text-cyan-200 uppercase transition hover:border-cyan-300 hover:bg-cyan-500/25 disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+          >
+            {isExporting ? 'Exporting…' : 'Export Squad PNG'}
+          </button>
+        )}
         {onSimulateMatch && (
           <button
             type="button"
