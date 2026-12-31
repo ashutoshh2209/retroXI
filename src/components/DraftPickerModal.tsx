@@ -42,9 +42,9 @@ export function DraftPickerModal({
       }}
       className="retro-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 backdrop-blur-sm sm:p-6"
     >
-      <div className="retro-panel-in flex max-h-[92vh] w-full max-w-[1320px] flex-col overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)]">
+      <div className="retro-panel-in flex max-h-[92vh] w-full max-w-[1320px] flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900/95 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] sm:rounded-3xl">
         {/* Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-4 sm:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 px-4 py-3.5 sm:gap-3 sm:px-7 sm:py-4">
           <div>
             <p className="font-display text-xs font-semibold tracking-[0.2em] text-emerald-400 uppercase">
               {currentPlayer ? 'Replace Player' : 'Select Player'}
@@ -90,7 +90,7 @@ export function DraftPickerModal({
         </div>
 
         {/* Candidate Cards */}
-        <div className="overflow-y-auto px-4 py-6 sm:px-7">
+        <div className="overflow-y-auto px-3 py-5 sm:px-7 sm:py-6">
           {candidates.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-slate-950/50 py-14 text-center">
               <p className="font-display text-lg font-bold tracking-wide text-slate-200 uppercase">
@@ -101,12 +101,12 @@ export function DraftPickerModal({
               </p>
             </div>
           ) : (
-            <div className="flex flex-wrap items-stretch justify-center gap-4 sm:gap-5">
+            <div className="flex snap-x snap-mandatory flex-nowrap items-stretch gap-3.5 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:pb-0">
               {candidates.map((player, index) => (
                 <div
                   key={player.id}
                   style={{ animationDelay: `${index * 55}ms` }}
-                  className="retro-card-reveal flex flex-col items-center gap-2 transition-transform duration-200 hover:-translate-y-1.5"
+                  className="retro-card-reveal flex shrink-0 snap-center flex-col items-center gap-2 transition-transform duration-200 hover:-translate-y-1.5"
                 >
                   <PlayerCard
                     player={player}

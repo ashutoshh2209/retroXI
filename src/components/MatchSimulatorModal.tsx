@@ -81,9 +81,9 @@ export function MatchSimulatorModal({
       }}
       className="retro-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/82 p-3 backdrop-blur-sm sm:p-6"
     >
-      <div className="retro-panel-in flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/95 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)]">
+      <div className="retro-panel-in flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900/95 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] sm:rounded-3xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-5 py-4 sm:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 px-4 py-3.5 sm:px-7 sm:py-4">
           <div>
             <p className="font-display text-xs font-semibold tracking-[0.22em] text-amber-300 uppercase">
               Full-Time Whistle
@@ -107,26 +107,26 @@ export function MatchSimulatorModal({
         </div>
 
         {/* Body */}
-        <div className="flex flex-col gap-5 overflow-y-auto px-5 py-6 sm:px-7">
+        <div className="flex flex-col gap-4 overflow-y-auto px-4 py-4 sm:gap-5 sm:px-7 sm:py-6">
           {/* Scoreboard */}
           <div
             className={[
-              'rounded-2xl border bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-5',
+              'rounded-2xl border bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-3.5 sm:p-5',
               outcome.border,
             ].join(' ')}
           >
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
+            <div className="grid grid-cols-1 items-center gap-2.5 text-center sm:grid-cols-[1fr_auto_1fr] sm:gap-3">
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-amber-300 uppercase">
                   Your Squad
                 </p>
-                <p className="font-display mt-1 text-lg font-extrabold tracking-wide text-white uppercase sm:text-xl">
+                <p className="font-display mt-0.5 text-base font-extrabold tracking-wide text-white uppercase sm:mt-1 sm:text-xl">
                   RetroXI
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-700/80 bg-slate-950/90 px-4 py-2 sm:px-6">
-                <p className="font-display text-4xl font-extrabold tracking-widest text-white tabular-nums sm:text-5xl">
+              <div className="mx-auto rounded-xl border border-slate-700/80 bg-slate-950/90 px-5 py-1.5 sm:px-6 sm:py-2">
+                <p className="font-display text-3xl font-extrabold tracking-widest text-white tabular-nums sm:text-5xl">
                   {result.userScore}
                   <span className="mx-2 text-slate-500">–</span>
                   {result.opponentScore}
@@ -137,7 +137,7 @@ export function MatchSimulatorModal({
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
                   Opponent
                 </p>
-                <p className="font-display mt-1 text-lg font-extrabold tracking-wide text-slate-200 uppercase sm:text-xl">
+                <p className="font-display mt-0.5 text-base font-extrabold tracking-wide text-slate-200 uppercase sm:mt-1 sm:text-xl">
                   {result.opponent.name}
                 </p>
               </div>

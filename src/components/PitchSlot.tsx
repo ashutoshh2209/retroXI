@@ -51,8 +51,8 @@ export function PitchSlot({
           onClick={() => onSelect(slot.slotId)}
           aria-label={`Select player for ${slot.label} slot`}
           className={[
-            'group flex h-[84px] w-[70px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed backdrop-blur-[3px]',
-            'sm:h-[104px] sm:w-[88px] sm:gap-2',
+            'group flex h-[68px] w-[54px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed backdrop-blur-[3px]',
+            'sm:h-[94px] sm:w-[78px] sm:gap-1.5 sm:rounded-xl md:h-[104px] md:w-[88px] md:gap-2',
             'shadow-[0_10px_24px_-12px_rgba(0,0,0,0.85)] transition-all duration-200',
             'hover:-translate-y-1 hover:shadow-[0_14px_28px_-10px_rgba(0,0,0,0.9)]',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300',

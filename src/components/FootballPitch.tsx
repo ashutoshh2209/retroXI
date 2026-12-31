@@ -15,9 +15,9 @@ export function FootballPitch({
   return (
     <div
       className={[
-        'relative mx-auto w-full max-w-[820px] overflow-hidden rounded-3xl border border-emerald-900/70',
+        'relative mx-auto w-full max-w-[820px] overflow-hidden rounded-2xl border border-emerald-900/70 sm:rounded-3xl',
         'shadow-[0_28px_70px_-24px_rgba(0,0,0,0.88),inset_0_0_0_1px_rgba(167,243,208,0.08)]',
-        'aspect-[70/92] min-h-[600px] sm:min-h-[700px]',
+        'aspect-[70/96] min-h-[470px] sm:aspect-[70/92] sm:min-h-[660px] md:min-h-[700px]',
         className,
       ]
         .filter(Boolean)
