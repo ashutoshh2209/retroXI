@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BENCH_SLOTS } from '../components/BenchRow';
 import {
   DEFAULT_FORMATION_ID,
   FORMATIONS_BY_ID,
@@ -23,11 +24,33 @@ const VALID_ERA_FILTERS = new Set<EraFilter>([
   'icon',
 ]);
 
+const EMPTY_BENCH: Array<Player | null> = Array.from(
+  { length: BENCH_SLOTS.length },
+  () => null,
+);
+
 interface PersistedDraft {
   version: 1;
   formationId: SupportedFormationId;
   eraFilter: EraFilter;
   squadIds: Record<string, string>;
+  benchIds?: Array<string | null>;
+}
+
+function getAllDraftedIds(
+  squad: Record<string, Player>,
+  bench: ReadonlyArray<Player | null>,
+): Set<string> {
+  const ids = new Set<string>();
+  for (const player of Object.values(squad)) {
+    ids.add(player.id);
+  }
+  for (const player of bench) {
+    if (player) {
+      ids.add(player.id);
+    }
+  }
+  return ids;
 }
 
 function loadSavedDraft(
@@ -37,11 +60,13 @@ function loadSavedDraft(
   formationId: SupportedFormationId;
   eraFilter: EraFilter;
   squad: Record<string, Player>;
+  bench: Array<Player | null>;
 } {
   const empty = {
     formationId: fallbackFormation,
     eraFilter: 'all' as EraFilter,
     squad: {} as Record<string, Player>,
+    bench: [...EMPTY_BENCH],
   };
 
   if (typeof window === 'undefined') {
@@ -74,13 +99,14 @@ function loadSavedDraft(
         ? data.eraFilter
         : 'all';
 
+    const playerMap = new Map(players.map((p) => [p.id, p]));
+    const usedPlayerIds = new Set<string>();
+
     const squad: Record<string, Player> = {};
     if (data.squadIds && typeof data.squadIds === 'object') {
-      const playerMap = new Map(players.map((p) => [p.id, p]));
       const validSlots = new Set(
         getFormationById(formationId).slots.map((s) => s.slotId),
       );
-      const usedPlayerIds = new Set<string>();
 
       for (const [slotId, playerId] of Object.entries(data.squadIds)) {
         if (!validSlots.has(slotId) || typeof playerId !== 'string') {
@@ -95,7 +121,23 @@ function loadSavedDraft(
       }
     }
 
-    return { formationId, eraFilter, squad };
+    const bench: Array<Player | null> = [...EMPTY_BENCH];
+    if (Array.isArray(data.benchIds)) {
+      for (let i = 0; i < BENCH_SLOTS.length; i += 1) {
+        const playerId = data.benchIds[i];
+        if (typeof playerId !== 'string') {
+          continue;
+        }
+        const match = playerMap.get(playerId);
+        if (!match || usedPlayerIds.has(match.id)) {
+          continue;
+        }
+        bench[i] = match;
+        usedPlayerIds.add(match.id);
+      }
+    }
+
+    return { formationId, eraFilter, squad, bench };
   } catch {
     return empty;
   }
@@ -105,6 +147,7 @@ function saveDraft(
   formationId: SupportedFormationId,
   eraFilter: EraFilter,
   squad: Record<string, Player>,
+  bench: ReadonlyArray<Player | null>,
 ): void {
   if (typeof window === 'undefined') {
     return;
@@ -115,11 +158,13 @@ function saveDraft(
     for (const [slotId, player] of Object.entries(squad)) {
       squadIds[slotId] = player.id;
     }
+    const benchIds = bench.map((player) => (player ? player.id : null));
     const payload: PersistedDraft = {
       version: 1,
       formationId,
       eraFilter,
       squadIds,
+      benchIds,
     };
     window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
   } catch {
@@ -144,8 +189,11 @@ export interface UseDraftResult {
   eraFilter: EraFilter;
   availablePoolCount: number;
   squad: Record<string, Player>;
+  bench: Array<Player | null>;
   activeSlotId: string | null;
+  activeBenchIndex: number | null;
   activeSlot: FormationSlotDefinition | null;
+  activeCurrentPlayer: Player | null;
   draftPool: Player[];
   draftedCount: number;
   squadRating: number;
@@ -153,6 +201,8 @@ export interface UseDraftResult {
   chemistryLinks: SquadLinkResult[];
   chemistryCounts: Record<LinkStrength, number>;
   openSlotDraft: (slotId: string) => void;
+  openBenchDraft: (benchIndex: number) => void;
+  swapBenchWithStarter: (benchIndex: number, starterSlotId: string) => void;
   rerollPool: () => void;
   selectPlayer: (player: Player) => void;
   closeDraftModal: () => void;
@@ -174,34 +224,58 @@ export function useDraft(
     useState<SupportedFormationId>(initialState.formationId);
   const [eraFilter, setEraFilter] = useState<EraFilter>(initialState.eraFilter);
   const [squad, setSquad] = useState<Record<string, Player>>(initialState.squad);
+  const [bench, setBench] = useState<Array<Player | null>>(initialState.bench);
   const [activeSlotId, setActiveSlotId] = useState<string | null>(null);
+  const [activeBenchIndex, setActiveBenchIndex] = useState<number | null>(null);
   const [draftPool, setDraftPool] = useState<Player[]>([]);
 
   useEffect(() => {
-    saveDraft(selectedFormation, eraFilter, squad);
-  }, [selectedFormation, eraFilter, squad]);
+    saveDraft(selectedFormation, eraFilter, squad, bench);
+  }, [selectedFormation, eraFilter, squad, bench]);
 
   const formation = useMemo(
     () => getFormationById(selectedFormation),
     [selectedFormation],
   );
 
-  const activeSlot = useMemo(
-    () =>
-      activeSlotId
-        ? (formation.slots.find((slot) => slot.slotId === activeSlotId) ?? null)
-        : null,
-    [formation.slots, activeSlotId],
-  );
+  const activeSlot = useMemo<FormationSlotDefinition | null>(() => {
+    if (activeBenchIndex !== null) {
+      const benchSlot = BENCH_SLOTS[activeBenchIndex];
+      if (!benchSlot) {
+        return null;
+      }
+      return {
+        slotId: benchSlot.slotId,
+        label: benchSlot.label,
+        position: benchSlot.position,
+        x: 0,
+        y: 0,
+      };
+    }
+    if (!activeSlotId) {
+      return null;
+    }
+    return formation.slots.find((slot) => slot.slotId === activeSlotId) ?? null;
+  }, [activeBenchIndex, activeSlotId, formation.slots]);
+
+  const activeCurrentPlayer = useMemo<Player | null>(() => {
+    if (activeBenchIndex !== null) {
+      return bench[activeBenchIndex] ?? null;
+    }
+    if (activeSlotId) {
+      return squad[activeSlotId] ?? null;
+    }
+    return null;
+  }, [activeBenchIndex, activeSlotId, bench, squad]);
 
   const draftedCount = useMemo(() => Object.keys(squad).length, [squad]);
 
   const availablePoolCount = useMemo(() => {
-    const draftedIds = new Set(Object.values(squad).map((player) => player.id));
+    const draftedIds = getAllDraftedIds(squad, bench);
     return filterPlayersByEra(players, eraFilter).filter(
       (player) => !draftedIds.has(player.id),
     ).length;
-  }, [eraFilter, players, squad]);
+  }, [bench, eraFilter, players, squad]);
 
   const squadRating = useMemo(() => calculateSquadRating(squad), [squad]);
 
@@ -212,13 +286,12 @@ export function useDraft(
 
   const buildPoolForSlot = useCallback(
     (
-      slot: FormationSlotDefinition,
+      slot: Pick<FormationSlotDefinition, 'position'>,
       currentSquad: Record<string, Player>,
+      currentBench: ReadonlyArray<Player | null>,
       filter: EraFilter,
     ) => {
-      const alreadyDraftedIds = new Set(
-        Object.values(currentSquad).map((player) => player.id),
-      );
+      const alreadyDraftedIds = getAllDraftedIds(currentSquad, currentBench);
       return getDraftPool(
         players,
         slot,
@@ -237,21 +310,77 @@ export function useDraft(
       if (!slot) {
         return;
       }
+      setActiveBenchIndex(null);
       setActiveSlotId(slotId);
-      setDraftPool(buildPoolForSlot(slot, squad, eraFilter));
+      setDraftPool(buildPoolForSlot(slot, squad, bench, eraFilter));
     },
-    [buildPoolForSlot, eraFilter, formation.slots, squad],
+    [bench, buildPoolForSlot, eraFilter, formation.slots, squad],
+  );
+
+  const openBenchDraft = useCallback(
+    (benchIndex: number) => {
+      const benchSlot = BENCH_SLOTS[benchIndex];
+      if (!benchSlot) {
+        return;
+      }
+      setActiveSlotId(null);
+      setActiveBenchIndex(benchIndex);
+      setDraftPool(buildPoolForSlot(benchSlot, squad, bench, eraFilter));
+    },
+    [bench, buildPoolForSlot, eraFilter, squad],
+  );
+
+  const swapBenchWithStarter = useCallback(
+    (benchIndex: number, starterSlotId: string) => {
+      const benchPlayer = bench[benchIndex];
+      const starterSlot = formation.slots.find(
+        (slot) => slot.slotId === starterSlotId,
+      );
+      if (!benchPlayer || !starterSlot) {
+        return;
+      }
+
+      const currentStarter = squad[starterSlotId] ?? null;
+      const isCompatible = currentStarter
+        ? currentStarter.position === benchPlayer.position
+        : starterSlot.position === benchPlayer.position;
+      if (!isCompatible) {
+        return;
+      }
+
+      setSquad((prev) => ({ ...prev, [starterSlotId]: benchPlayer }));
+      setBench((prev) => {
+        const next = [...prev];
+        next[benchIndex] = currentStarter;
+        return next;
+      });
+      setActiveSlotId(null);
+      setActiveBenchIndex(null);
+      setDraftPool([]);
+    },
+    [bench, formation.slots, squad],
   );
 
   const rerollPool = useCallback(() => {
     if (!activeSlot) {
       return;
     }
-    setDraftPool(buildPoolForSlot(activeSlot, squad, eraFilter));
-  }, [activeSlot, buildPoolForSlot, eraFilter, squad]);
+    setDraftPool(buildPoolForSlot(activeSlot, squad, bench, eraFilter));
+  }, [activeSlot, bench, buildPoolForSlot, eraFilter, squad]);
 
   const selectPlayer = useCallback(
     (player: Player) => {
+      if (activeBenchIndex !== null) {
+        setBench((prev) => {
+          const next = [...prev];
+          next[activeBenchIndex] = player;
+          return next;
+        });
+        setActiveBenchIndex(null);
+        setDraftPool([]);
+        return;
+      }
+
       if (!activeSlotId) {
         return;
       }
@@ -259,11 +388,12 @@ export function useDraft(
       setActiveSlotId(null);
       setDraftPool([]);
     },
-    [activeSlotId],
+    [activeBenchIndex, activeSlotId],
   );
 
   const closeDraftModal = useCallback(() => {
     setActiveSlotId(null);
+    setActiveBenchIndex(null);
     setDraftPool([]);
   }, []);
 
@@ -272,12 +402,14 @@ export function useDraft(
       if (formationId === selectedFormation) {
         return;
       }
-      if (Object.keys(squad).length > 0) {
+      const totalSelected =
+        Object.keys(squad).length + bench.filter(Boolean).length;
+      if (totalSelected > 0) {
         const confirmed =
           typeof window === 'undefined'
             ? true
             : window.confirm(
-                `Switching to ${formationId} will clear your current drafted squad (${Object.keys(squad).length} / 11). Continue?`,
+                `Switching to ${formationId} will clear your current squad and bench (${Object.keys(squad).length} / 11 starters). Continue?`,
               );
         if (!confirmed) {
           return;
@@ -285,25 +417,29 @@ export function useDraft(
       }
       setSelectedFormation(formationId);
       setSquad({});
+      setBench([...EMPTY_BENCH]);
       setActiveSlotId(null);
+      setActiveBenchIndex(null);
       setDraftPool([]);
     },
-    [selectedFormation, squad],
+    [bench, selectedFormation, squad],
   );
 
   const changeEraFilter = useCallback(
     (filter: EraFilter) => {
       setEraFilter(filter);
       if (activeSlot) {
-        setDraftPool(buildPoolForSlot(activeSlot, squad, filter));
+        setDraftPool(buildPoolForSlot(activeSlot, squad, bench, filter));
       }
     },
-    [activeSlot, buildPoolForSlot, squad],
+    [activeSlot, bench, buildPoolForSlot, squad],
   );
 
   const resetDraft = useCallback(() => {
     setSquad({});
+    setBench([...EMPTY_BENCH]);
     setActiveSlotId(null);
+    setActiveBenchIndex(null);
     setDraftPool([]);
     clearSavedDraft();
   }, []);
@@ -314,8 +450,11 @@ export function useDraft(
     eraFilter,
     availablePoolCount,
     squad,
+    bench,
     activeSlotId,
+    activeBenchIndex,
     activeSlot,
+    activeCurrentPlayer,
     draftPool,
     draftedCount,
     squadRating,
@@ -323,6 +462,8 @@ export function useDraft(
     chemistryLinks: chemistryResult.linkResults,
     chemistryCounts: chemistryResult.counts,
     openSlotDraft,
+    openBenchDraft,
+    swapBenchWithStarter,
     rerollPool,
     selectPlayer,
     closeDraftModal,

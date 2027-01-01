@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
+import { BenchRow } from './components/BenchRow';
 import { ChemistryLinks } from './components/ChemistryLinks';
 import { DraftPickerModal } from './components/DraftPickerModal';
 import { DraftToolbar } from './components/DraftToolbar';
@@ -33,8 +34,11 @@ function App() {
     eraFilter,
     availablePoolCount,
     squad,
+    bench,
     activeSlotId,
+    activeBenchIndex,
     activeSlot,
+    activeCurrentPlayer,
     draftPool,
     draftedCount,
     squadRating,
@@ -42,6 +46,8 @@ function App() {
     chemistryLinks,
     chemistryCounts,
     openSlotDraft,
+    openBenchDraft,
+    swapBenchWithStarter,
     rerollPool,
     selectPlayer,
     closeDraftModal,
@@ -257,6 +263,16 @@ function App() {
               </FootballPitch>
             </section>
           </div>
+
+          {/* Substitutes Bench */}
+          <BenchRow
+            bench={bench}
+            formationSlots={formation.slots}
+            squad={squad}
+            activeBenchIndex={activeBenchIndex}
+            onSelectBenchSlot={openBenchDraft}
+            onSwapWithStarter={swapBenchWithStarter}
+          />
         </div>
       </main>
 
@@ -265,7 +281,7 @@ function App() {
         <DraftPickerModal
           slot={activeSlot}
           candidates={draftPool}
-          currentPlayer={squad[activeSlot.slotId] ?? null}
+          currentPlayer={activeCurrentPlayer}
           onSelect={selectPlayer}
           onClose={closeDraftModal}
           onReroll={rerollPool}
