@@ -2,6 +2,87 @@ export type MatchOutcome = 'win' | 'draw' | 'loss';
 
 export type MatchEventType = 'goal' | 'save' | 'assist' | 'chance';
 
+export type TacticId =
+  | 'high-press'
+  | 'counter-attack'
+  | 'tiki-taka'
+  | 'park-the-bus';
+
+export interface TacticPreset {
+  id: TacticId;
+  label: string;
+  description: string;
+  activeClasses: string;
+  /** Slight adjustment to effective team power in match simulation. */
+  powerBonus: number;
+  /** Additional chemistry bonus scaled by userChemistry / 100. */
+  chemistrySynergy: number;
+  /** Adjustment to base draw likelihood in percentage points. */
+  drawDelta: number;
+  /** Goal ceiling modifier for lower- or higher-scoring matches. */
+  maxGoalAdjust: number;
+}
+
+export const TACTIC_PRESETS: readonly TacticPreset[] = [
+  {
+    id: 'high-press',
+    label: 'High Press',
+    description:
+      'Aggressive front-foot pressing that lowers draws and fuels high-tempo chances.',
+    activeClasses:
+      'border-rose-400/60 bg-rose-500/15 text-rose-200 shadow-[0_0_14px_-6px_rgba(251,113,133,0.65)]',
+    powerBonus: 1.4,
+    chemistrySynergy: 0.4,
+    drawDelta: -4,
+    maxGoalAdjust: 1,
+  },
+  {
+    id: 'counter-attack',
+    label: 'Counter-Attack',
+    description:
+      'Compact shape springing rapid transitions behind the opponent back line.',
+    activeClasses:
+      'border-amber-400/60 bg-amber-400/15 text-amber-200 shadow-[0_0_14px_-6px_rgba(251,191,36,0.65)]',
+    powerBonus: 1.0,
+    chemistrySynergy: 0.6,
+    drawDelta: -1,
+    maxGoalAdjust: 0,
+  },
+  {
+    id: 'tiki-taka',
+    label: 'Tiki-Taka',
+    description:
+      'Short-passing control that rewards high squad chemistry with clinical build-up.',
+    activeClasses:
+      'border-cyan-400/60 bg-cyan-500/15 text-cyan-200 shadow-[0_0_14px_-6px_rgba(34,211,238,0.65)]',
+    powerBonus: 0.4,
+    chemistrySynergy: 2.2,
+    drawDelta: 1,
+    maxGoalAdjust: 0,
+  },
+  {
+    id: 'park-the-bus',
+    label: 'Park the Bus',
+    description:
+      'Disciplined low block that boosts draw resilience and keeps scores tight.',
+    activeClasses:
+      'border-emerald-400/60 bg-emerald-500/15 text-emerald-200 shadow-[0_0_14px_-6px_rgba(52,211,153,0.65)]',
+    powerBonus: 0.5,
+    chemistrySynergy: 0.8,
+    drawDelta: 7,
+    maxGoalAdjust: -1,
+  },
+];
+
+export const DEFAULT_TACTIC_ID: TacticId = 'counter-attack';
+
+export function getTacticPreset(tacticId: TacticId): TacticPreset {
+  return (
+    TACTIC_PRESETS.find((preset) => preset.id === tacticId) ??
+    TACTIC_PRESETS[1]
+  );
+}
+
 export interface MatchEvent {
   minute: number;
   side: 'user' | 'opponent';
@@ -24,6 +105,7 @@ export interface OpponentSquad {
 
 export interface MatchSimulationResult {
   opponent: OpponentSquad;
+  tactic: TacticPreset;
   userRating: number;
   userChemistry: number;
   userScore: number;
@@ -46,12 +128,47 @@ const OPPONENT_NAMES: readonly string[] = [
   'Redwood United XI',
 ];
 
-const USER_GOAL_LINES: readonly string[] = [
-  'Sweeping counter-attack finished low into the far corner.',
-  'Crisp one-two at the edge of the box unlocks the back line.',
-  'Curled free kick bends neatly past the diving keeper.',
-  'Clinical first-time volley off a pinpoint back-post cross.',
-];
+const USER_GOAL_LINES_BY_TACTIC: Record<TacticId, readonly string[]> = {
+  'high-press': [
+    'High turnover inside the final third sets up an instant strike.',
+    'Relentless counter-press forces an error and a composed low finish.',
+    'Quick pressing trap wins possession high and ends in the top corner.',
+  ],
+  'counter-attack': [
+    'Lightning breakaway down the flank finished clinically across the keeper.',
+    'Length-of-the-pitch counter ends with a calm one-on-one chip.',
+    'Blistering transition splits the high line before anyone recovers.',
+  ],
+  'tiki-taka': [
+    'Fourteen-pass carousel unlocks the box for an effortless tap-in.',
+    'Crisp one-touch triangles leave the defense chasing shadows.',
+    'Patient midfield probing opens a killer seam for a curled finish.',
+  ],
+  'park-the-bus': [
+    'Steely defense clears danger and launches a rare, clinical breakaway goal.',
+    'Deflected set-piece scramble falls kindly at the far post.',
+    'Disciplined low block absorbs pressure before striking late on the counter.',
+  ],
+};
+
+const TACTIC_ASSIST_LINES: Record<TacticId, readonly string[]> = {
+  'high-press': [
+    'Tenacious midfield recovery sparks a wave of attacking pressure.',
+    'Aggressively stepped-up back line keeps the opponent pinned deep.',
+  ],
+  'counter-attack': [
+    'Direct diagonal ball releases the winger into acres of open grass.',
+    'Early vertical pass beats the midfield press in a single stride.',
+  ],
+  'tiki-taka': [
+    'Silky third-man run carves open the half-space with effortless tempo.',
+    'Hypnotic passing sequence keeps RetroXI firmly in control of rhythm.',
+  ],
+  'park-the-bus': [
+    'Compact back line suffocates the lane and forces a rushed long shot.',
+    'Crucial recovery block inside the six-yard box preserves shape.',
+  ],
+};
 
 const OPPONENT_GOAL_LINES: readonly string[] = [
   'Sharp near-post run beats the offside trap for a tap-in.',
@@ -97,15 +214,18 @@ function calculatePower(rating: number, chemistry: number): number {
 
 /**
  * Generates an opponent squad and calculates weighted match probabilities,
- * final scoreline, and 3–5 chronological key match events.
+ * final scoreline, and 3–5 chronological key match events influenced by
+ * the selected tactical style preset.
  */
 export function simulateMatch(
   userRating: number,
   userChemistry: number,
+  tacticId: TacticId = DEFAULT_TACTIC_ID,
   rng: () => number = Math.random,
 ): MatchSimulationResult {
   const safeRating = clamp(Math.round(userRating), 0, 99);
   const safeChem = clamp(Math.round(userChemistry), 0, 100);
+  const tactic = getTacticPreset(tacticId);
 
   const opponent: OpponentSquad = {
     name: pickOne(OPPONENT_NAMES, rng),
@@ -113,12 +233,18 @@ export function simulateMatch(
     chemistry: randomInt(38, 92, rng),
   };
 
-  const userPower = calculatePower(safeRating, safeChem);
+  const tacticBoost =
+    tactic.powerBonus + tactic.chemistrySynergy * (safeChem / 100);
+  const userPower = calculatePower(safeRating, safeChem) + tacticBoost;
   const oppPower = calculatePower(opponent.rating, opponent.chemistry);
   const delta = userPower - oppPower;
 
   // Logistic-style weighted probabilities that always sum cleanly to 100%.
-  const drawRaw = clamp(28 - Math.abs(delta) * 0.45, 14, 30);
+  const drawRaw = clamp(
+    28 - Math.abs(delta) * 0.45 + tactic.drawDelta,
+    10,
+    38,
+  );
   const winShare = 1 / (1 + Math.exp(-delta / 7.5));
   const remaining = 100 - drawRaw;
   const winPct = Math.round(remaining * winShare);
@@ -141,16 +267,17 @@ export function simulateMatch(
 
   let userScore = 0;
   let opponentScore = 0;
+  const maxBaseGoals = clamp(2 + tactic.maxGoalAdjust, 1, 3);
 
   if (outcome === 'win') {
-    opponentScore = randomInt(0, 2, rng);
+    opponentScore = randomInt(0, maxBaseGoals, rng);
     userScore = opponentScore + randomInt(1, 2, rng);
   } else if (outcome === 'draw') {
-    const goals = randomInt(0, 3, rng);
+    const goals = randomInt(0, maxBaseGoals, rng);
     userScore = goals;
     opponentScore = goals;
   } else {
-    userScore = randomInt(0, 2, rng);
+    userScore = randomInt(0, maxBaseGoals, rng);
     opponentScore = userScore + randomInt(1, 2, rng);
   }
 
@@ -198,7 +325,7 @@ export function simulateMatch(
       label: side === 'user' ? 'Goal — RetroXI' : `Goal — ${opponent.name}`,
       description:
         side === 'user'
-          ? pickOne(USER_GOAL_LINES, rng)
+          ? pickOne(USER_GOAL_LINES_BY_TACTIC[tactic.id], rng)
           : pickOne(OPPONENT_GOAL_LINES, rng),
     });
   }
@@ -225,7 +352,10 @@ export function simulateMatch(
         side,
         type: 'assist',
         label: side === 'user' ? 'Key Pass — RetroXI' : `Key Pass — ${opponent.name}`,
-        description: pickOne(ASSIST_LINES, rng),
+        description:
+          side === 'user'
+            ? pickOne(TACTIC_ASSIST_LINES[tactic.id], rng)
+            : pickOne(ASSIST_LINES, rng),
       });
     } else {
       events.push({
@@ -242,6 +372,7 @@ export function simulateMatch(
 
   return {
     opponent,
+    tactic,
     userRating: safeRating,
     userChemistry: safeChem,
     userScore,

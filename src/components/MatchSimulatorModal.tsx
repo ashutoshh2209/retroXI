@@ -86,7 +86,7 @@ export function MatchSimulatorModal({
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 px-4 py-3.5 sm:px-7 sm:py-4">
           <div>
             <p className="font-display text-xs font-semibold tracking-[0.22em] text-amber-300 uppercase">
-              Full-Time Whistle
+              Full-Time Whistle &middot; {result.tactic.label}
             </p>
             <h2
               id="match-sim-title"

@@ -10,13 +10,16 @@ import { FormationSelector } from './components/FormationSelector';
 import { MatchSimulatorModal } from './components/MatchSimulatorModal';
 import { PitchSlot } from './components/PitchSlot';
 import { SquadStatsBar } from './components/SquadStatsBar';
+import { TacticsSelector } from './components/TacticsSelector';
 import { FORMATIONS } from './data/formations';
 import rawPlayers from './data/mockPlayers.json';
 import { useDraft } from './hooks/useDraft';
 import type { Player } from './types/player';
 import {
+  DEFAULT_TACTIC_ID,
   simulateMatch,
   type MatchSimulationResult,
+  type TacticId,
 } from './utils/matchEngine';
 
 const PLAYERS = rawPlayers as Player[];
@@ -56,6 +59,8 @@ function App() {
     resetDraft,
   } = useDraft(PLAYERS);
 
+  const [selectedTactic, setSelectedTactic] =
+    useState<TacticId>(DEFAULT_TACTIC_ID);
   const [matchResult, setMatchResult] = useState<MatchSimulationResult | null>(
     null,
   );
@@ -64,8 +69,8 @@ function App() {
   const exportRef = useRef<HTMLDivElement | null>(null);
 
   const handleSimulateMatch = useCallback(() => {
-    setMatchResult(simulateMatch(squadRating, chemistry));
-  }, [squadRating, chemistry]);
+    setMatchResult(simulateMatch(squadRating, chemistry, selectedTactic));
+  }, [squadRating, chemistry, selectedTactic]);
 
   const handleCloseMatch = useCallback(() => {
     setMatchResult(null);
@@ -175,6 +180,10 @@ function App() {
                   value={eraFilter}
                   onChange={changeEraFilter}
                   availableCount={availablePoolCount}
+                />
+                <TacticsSelector
+                  selectedId={selectedTactic}
+                  onChange={setSelectedTactic}
                 />
               </div>
             </div>
