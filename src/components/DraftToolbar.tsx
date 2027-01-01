@@ -3,7 +3,10 @@ export interface DraftToolbarProps {
   totalSlots?: number;
   canReroll?: boolean;
   isExporting?: boolean;
+  shareCopied?: boolean;
+  hasAnyPlayers?: boolean;
   onReroll?: () => void;
+  onCopyShareLink?: () => void;
   onExportPng?: () => void;
   onSimulateMatch?: () => void;
   onReset: () => void;
@@ -14,11 +17,15 @@ export function DraftToolbar({
   totalSlots = 11,
   canReroll = false,
   isExporting = false,
+  shareCopied = false,
+  hasAnyPlayers,
   onReroll,
+  onCopyShareLink,
   onExportPng,
   onSimulateMatch,
   onReset,
 }: DraftToolbarProps) {
+  const canShare = hasAnyPlayers ?? draftedCount > 0;
   const pct = totalSlots > 0 ? Math.min(100, (draftedCount / totalSlots) * 100) : 0;
   const isComplete = draftedCount >= totalSlots && totalSlots > 0;
 
@@ -61,6 +68,26 @@ export function DraftToolbar({
 
       {/* Actions */}
       <div className="flex shrink-0 flex-wrap items-center gap-2">
+        {onCopyShareLink && (
+          <button
+            type="button"
+            onClick={onCopyShareLink}
+            disabled={!canShare}
+            title={
+              canShare
+                ? 'Copy a shareable link containing your exact XI and bench'
+                : 'Draft at least one player to generate a share link'
+            }
+            className={[
+              'cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-semibold tracking-wide uppercase transition disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm',
+              shareCopied
+                ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
+                : 'border-indigo-400/40 bg-indigo-500/15 text-indigo-200 hover:border-indigo-300 hover:bg-indigo-500/25',
+            ].join(' ')}
+          >
+            {shareCopied ? 'Copied!' : 'Copy Share Link'}
+          </button>
+        )}
         {onExportPng && (
           <button
             type="button"

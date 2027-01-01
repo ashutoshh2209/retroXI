@@ -15,6 +15,7 @@ import {
   type SquadLinkResult,
 } from '../utils/chemistryEngine';
 import { filterPlayersByEra, getDraftPool } from '../utils/draftEngine';
+import { decodeSquad, resolveSharedSquad } from '../utils/squadShare';
 
 const DRAFT_STORAGE_KEY = 'retroxi.draft.v1';
 const VALID_ERA_FILTERS = new Set<EraFilter>([
@@ -61,16 +62,34 @@ function loadSavedDraft(
   eraFilter: EraFilter;
   squad: Record<string, Player>;
   bench: Array<Player | null>;
+  loadedFromShare: boolean;
 } {
   const empty = {
     formationId: fallbackFormation,
     eraFilter: 'all' as EraFilter,
     squad: {} as Record<string, Player>,
     bench: [...EMPTY_BENCH],
+    loadedFromShare: false,
   };
 
   if (typeof window === 'undefined') {
     return empty;
+  }
+
+  // Prefer a valid shared squad from URL hash/query over localStorage.
+  const shareInput = window.location.hash || window.location.search;
+  if (shareInput) {
+    const decoded = decodeSquad(shareInput);
+    if (decoded) {
+      const resolved = resolveSharedSquad(decoded, players);
+      return {
+        formationId: resolved.formationId,
+        eraFilter: 'all',
+        squad: resolved.squad,
+        bench: resolved.bench,
+        loadedFromShare: true,
+      };
+    }
   }
 
   try {
@@ -137,7 +156,7 @@ function loadSavedDraft(
       }
     }
 
-    return { formationId, eraFilter, squad, bench };
+    return { formationId, eraFilter, squad, bench, loadedFromShare: false };
   } catch {
     return empty;
   }
@@ -178,6 +197,13 @@ function clearSavedDraft(): void {
   }
   try {
     window.localStorage.removeItem(DRAFT_STORAGE_KEY);
+    if (window.location.hash.includes('squad=')) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
   } catch {
     // Ignore storage errors gracefully.
   }
@@ -196,6 +222,7 @@ export interface UseDraftResult {
   activeCurrentPlayer: Player | null;
   draftPool: Player[];
   draftedCount: number;
+  loadedFromShare: boolean;
   squadRating: number;
   chemistry: number;
   chemistryLinks: SquadLinkResult[];
@@ -457,6 +484,7 @@ export function useDraft(
     activeCurrentPlayer,
     draftPool,
     draftedCount,
+    loadedFromShare: initialState.loadedFromShare,
     squadRating,
     chemistry: chemistryResult.chemistry,
     chemistryLinks: chemistryResult.linkResults,

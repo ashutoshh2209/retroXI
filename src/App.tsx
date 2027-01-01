@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 import { BenchRow } from './components/BenchRow';
 import { ChemistryLinks } from './components/ChemistryLinks';
@@ -21,6 +21,7 @@ import {
   type MatchSimulationResult,
   type TacticId,
 } from './utils/matchEngine';
+import { buildShareUrl } from './utils/squadShare';
 
 const PLAYERS = rawPlayers as Player[];
 
@@ -44,6 +45,7 @@ function App() {
     activeCurrentPlayer,
     draftPool,
     draftedCount,
+    loadedFromShare,
     squadRating,
     chemistry,
     chemistryLinks,
@@ -66,7 +68,76 @@ function App() {
   );
   const [isExporting, setIsExporting] = useState(false);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(() =>
+    loadedFromShare ? 'Shared squad loaded!' : null,
+  );
   const exportRef = useRef<HTMLDivElement | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      setShareCopied(false);
+      toastTimerRef.current = null;
+    }, 2600);
+  }, []);
+
+  useEffect(() => {
+    if (!loadedFromShare) {
+      return;
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 3000);
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, [loadedFromShare]);
+
+  const handleCopyShareLink = useCallback(async () => {
+    const squadIds: Record<string, string> = {};
+    for (const [slotId, player] of Object.entries(squad)) {
+      squadIds[slotId] = player.id;
+    }
+    const benchIds = bench.map((player) => (player ? player.id : null));
+    const url = buildShareUrl(selectedFormation, {
+      squad: squadIds,
+      bench: benchIds,
+    });
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const helper = document.createElement('textarea');
+        helper.value = url;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+      }
+
+      if (typeof window !== 'undefined') {
+        const hashPart = url.slice(url.indexOf('#'));
+        window.history.replaceState(null, '', hashPart);
+      }
+      setShareCopied(true);
+      showToast('Copied! Share link ready to paste.');
+    } catch {
+      showToast('Could not copy share link automatically.');
+    }
+  }, [bench, selectedFormation, showToast, squad]);
 
   const handleSimulateMatch = useCallback(() => {
     setMatchResult(simulateMatch(squadRating, chemistry, selectedTactic));
@@ -222,7 +293,10 @@ function App() {
             totalSlots={formation.slots.length}
             canReroll={activeSlot !== null}
             isExporting={isExporting}
+            shareCopied={shareCopied}
+            hasAnyPlayers={draftedCount > 0 || bench.some(Boolean)}
             onReroll={rerollPool}
+            onCopyShareLink={handleCopyShareLink}
             onExportPng={handleExportPng}
             onSimulateMatch={handleSimulateMatch}
             onReset={resetDraft}
@@ -304,6 +378,21 @@ function App() {
           onPlayAgain={handleSimulateMatch}
           onClose={handleCloseMatch}
         />
+      )}
+
+      {/* Toast Feedback */}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="retro-panel-in fixed right-4 bottom-5 z-50 flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-emerald-200 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.85)] backdrop-blur-md sm:right-6 sm:bottom-6 sm:text-sm"
+        >
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-emerald-400"
+          />
+          {toastMessage}
+        </div>
       )}
 
       {/* Footer with Non-Affiliation Disclaimer */}
